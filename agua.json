@@ -35,13 +35,14 @@
       "fecha": "2026-11-28",
       "servi": 442,
       "agregados": [],
-      "quedo": null,
-      "hasta": null,
+      "quedo": 255,
+      "hasta": "2026-11-28",
       "parcial": false,
       "nota": "",
       "peso_teo": null,
       "creado": "2026-11-28T07:47:39.223Z",
-      "editado": "2026-11-29T02:09:53.102Z"
+      "editado": "2026-11-29T02:09:53.102Z",
+      "cerrado": "2026-11-29T02:10:55.240Z"
     }
   ]
 }
