@@ -43,6 +43,18 @@
       "creado": "2026-11-28T07:47:39.223Z",
       "editado": "2026-11-29T02:09:53.102Z",
       "cerrado": "2026-11-29T02:10:55.240Z"
+    },
+    {
+      "id": "2026-11-29",
+      "fecha": "2026-11-29",
+      "servi": 431,
+      "agregados": [],
+      "quedo": null,
+      "hasta": null,
+      "parcial": false,
+      "nota": "",
+      "peso_teo": null,
+      "creado": "2026-11-30T02:18:46.587Z"
     }
   ]
 }
