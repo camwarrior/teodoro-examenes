@@ -3,7 +3,7 @@
 // se valida quitando ese prefijo y el ';' final y pasando el texto por json.loads.
 window.DATOS =
 {
-  "version": "2026-11-12",
+  "version": "2026-12-01",
   "series": {
     "sdma": {"nombre": "SDMA", "unidad": "µg/dL", "rango": [1, 14], "organo": "rinones", "puntos": [
       {"fecha": "2023-11-08", "valor": 6.0, "archivo": 3},
@@ -194,7 +194,8 @@ window.DATOS =
       {"fecha": "2025-06-05", "valor": 0.58, "archivo": 23},
       {"fecha": "2025-08-29", "valor": 0.19, "archivo": 29},
       {"fecha": "2026-01-29", "valor": 0.12, "archivo": 35},
-      {"fecha": "2026-11-12", "valor": 0.48, "archivo": 48, "lab": "Gammavet", "rango": [0, 0.5]}
+      {"fecha": "2026-11-12", "valor": 0.48, "archivo": 48, "lab": "Gammavet", "rango": [0, 0.5]},
+      {"fecha": "2026-12-01", "valor": 0.24, "archivo": 51, "lab": "Gammavet", "rango": [0, 0.5]}
     ]},
     "proteina_orina": {"nombre": "Proteínas en orina", "unidad": "mg/dL", "rango": [0, 10], "organo": "orina", "decimales": 1, "lab": "VetLab", "nota": "El rango normal es 0 a 10 mg/dL en VetLab (rojo de pirogalol) y 0 a 30 mg/dL en Gammavet (química seca, desde el 12 nov 2026). Cada punto se evalúa contra el rango de su propio informe; los valores de un laboratorio no son directamente comparables con los del otro.", "puntos": [
       {"fecha": "2024-05-18", "valor": 36.5, "archivo": 8},
@@ -206,7 +207,8 @@ window.DATOS =
       {"fecha": "2025-06-05", "valor": 45.1, "archivo": 23},
       {"fecha": "2025-08-29", "valor": 23.7, "archivo": 29},
       {"fecha": "2026-01-29", "valor": 12.9, "archivo": 35},
-      {"fecha": "2026-11-12", "valor": 40.1, "archivo": 48, "lab": "Gammavet", "rango": [0, 30]}
+      {"fecha": "2026-11-12", "valor": 40.1, "archivo": 48, "lab": "Gammavet", "rango": [0, 30]},
+      {"fecha": "2026-12-01", "valor": 20.8, "archivo": 51, "lab": "Gammavet", "rango": [0, 30]}
     ]},
     "creatinina_orina": {"nombre": "Creatinina en orina", "unidad": "mg/dL", "rango": [40, 600], "organo": "orina", "decimales": 1, "eje_max": 150, "lab": "VetLab", "nota": "El rango normal llega hasta 600 mg/dL en VetLab y hasta 280 mg/dL en Gammavet (desde el 12 nov 2026); el eje se corta más abajo para que se noten las diferencias entre controles.", "puntos": [
       {"fecha": "2024-05-18", "valor": 23.6, "archivo": 8},
@@ -218,7 +220,8 @@ window.DATOS =
       {"fecha": "2025-06-05", "valor": 78.4, "archivo": 23},
       {"fecha": "2025-08-29", "valor": 125.1, "archivo": 29},
       {"fecha": "2026-01-29", "valor": 106.4, "archivo": 35},
-      {"fecha": "2026-11-12", "valor": 84.1, "archivo": 48, "lab": "Gammavet", "rango": [50, 280]}
+      {"fecha": "2026-11-12", "valor": 84.1, "archivo": 48, "lab": "Gammavet", "rango": [50, 280]},
+      {"fecha": "2026-12-01", "valor": 86.1, "archivo": 51, "lab": "Gammavet", "rango": [50, 280]}
     ]},
     "pas": {"nombre": "Presión sistólica", "unidad": "mmHg", "rango": [null, 140], "organo": "corazon", "puntos": [
       {"fecha": "2022-08-31", "valor": 113.0, "archivo": 2, "pad": 67, "pam": 73},
@@ -337,7 +340,7 @@ window.DATOS =
           {
             "nivel": "ok",
             "titulo": "Va bien",
-            "html": "<strong>Riñones:</strong> superó una crisis grave y la creatinina se mantiene normal (1.4), con el UPC dentro del rango (0.48 en noviembre 2026, cerca del límite de 0.5 y medido en un laboratorio nuevo) y con presión controlada; el SDMA subió (ver abajo). <strong>Corazón:</strong> valvulopatía leve que no ha progresado y no requiere medicación. <strong>Sangre:</strong> sin anemia."
+            "html": "<strong>Riñones:</strong> superó una crisis grave y la creatinina se mantiene normal (1.4), con el UPC dentro del rango del laboratorio (0.24 el 1 dic 2026; 0.48 tres semanas antes, en el mismo laboratorio; ambos en el tramo limítrofe según IRIS, 0.2–0.5) y con presión controlada; el SDMA subió (ver abajo). <strong>Corazón:</strong> valvulopatía leve que no ha progresado y no requiere medicación. <strong>Sangre:</strong> sin anemia."
           },
           {
             "nivel": "watch",
@@ -399,7 +402,7 @@ window.DATOS =
           "titulo": "Conclusión renal",
           "nivel": "watch",
           "parrafos": [
-            "Teodoro tuvo una crisis renal aguda grave en mayo 2024 (SDMA 40, creatinina 4.0), pero se ha recuperado muy bien: pasó de AKI grado II a enfermedad crónica estable en etapa 1-2, con la creatinina normal (1.4 en noviembre 2026) y sin proteinuria en el último urianálisis. En noviembre 2026, sin embargo, el SDMA subió a 21, sobre el rango (1–14) y su valor más alto desde agosto 2024, mientras la creatinina se mantuvo normal. Un solo valor no define una tendencia, pero es un punto para revisar con el nefrólogo; la evolución general de los riñones desde la crisis sigue siendo positiva."
+            "Teodoro tuvo una crisis renal aguda grave en mayo 2024 (SDMA 40, creatinina 4.0), pero se ha recuperado muy bien: pasó de AKI grado II a enfermedad crónica estable en etapa 1-2, con la creatinina normal (1.4 en noviembre 2026) y el UPC dentro del rango del laboratorio (0.24 en diciembre 2026, limítrofe según IRIS). En noviembre 2026, sin embargo, el SDMA subió a 21, sobre el rango (1–14) y su valor más alto desde agosto 2024, mientras la creatinina se mantuvo normal. Un solo valor no define una tendencia, pero es un punto para revisar con el nefrólogo; la evolución general de los riñones desde la crisis sigue siendo positiva."
           ]
         },
         "bloques": [
@@ -410,8 +413,8 @@ window.DATOS =
         "id": "orina",
         "nombre": "Orina",
         "estado": "watch",
-        "nota": "UPC 0.48 en nov 2026, dentro del rango pero cerca del límite (laboratorio nuevo). Urocultivo del 12 nov 2026 negativo, el primero tras 4 seguidos con E. coli (ago 2025 – ene 2026).",
-        "titular": "El UPC del 12 nov 2026 fue 0.48: dentro del rango (hasta 0.5), pero más alto que en enero y medido por primera vez en otro laboratorio. La misma bacteria (E. coli) apareció en cuatro urocultivos seguidos hasta enero 2026; el urocultivo del 12 de noviembre fue negativo.",
+        "nota": "UPC 0.24 el 1 dic 2026 (0.48 el 12 nov), ambos en rango del laboratorio y limítrofes según IRIS. Urocultivo del 12 nov negativo; el del 1 dic, pendiente.",
+        "titular": "El UPC bajó de 0.48 (12 nov) a 0.24 (1 dic 2026), ambos dentro del rango del laboratorio (hasta 0.5), limítrofes según IRIS (0.2–0.5) y medidos en el mismo laboratorio (Gammavet). La E. coli apareció en cuatro urocultivos seguidos hasta enero 2026; el del 12 nov fue negativo y el del 1 dic está pendiente.",
         "principal": "upc",
         "series": [
           "upc",
@@ -440,7 +443,7 @@ window.DATOS =
           "titulo": "Conclusión orina",
           "nivel": "watch",
           "parrafos": [
-            "El UPC mejoró muchísimo después de la crisis: de 1.55 en mayo 2024 a 0.12 (normal) en enero 2026. En el control del 12 nov 2026 fue 0.48: sigue dentro del rango (hasta 0.5), pero es más alto. Ese examen se hizo por primera vez en otro laboratorio (Gammavet), con otro método, por lo que no se puede comparar directamente con los valores anteriores ni saber todavía cuánto de la diferencia es real; el próximo control en el mismo laboratorio lo aclarará. El punto a vigilar es la infección urinaria recurrente: después de seis urocultivos negativos (mayo 2024 a junio 2025), la misma bacteria (E. coli) apareció en cuatro cultivos seguidos, de agosto 2025 a enero 2026. En noviembre ya mostraba sensibilidad reducida a dos antibióticos y en enero fue resistente a tres (Amoxi-Clav, Cefadroxilo y Gentamicina). Las infecciones urinarias repetidas pueden dañar los riñones, así que es importante seguirlas de cerca y completar siempre los tratamientos. El urocultivo del 12 nov 2026 (laboratorio Gammavet) fue negativo: no hubo desarrollo bacteriano a las 48 horas. Es el primer urocultivo negativo desde junio 2025."
+            "El UPC mejoró muchísimo después de la crisis: de 1.55 en mayo 2024 a 0.12 (normal) en enero 2026. En el control del 12 nov 2026 fue 0.48, el primero en otro laboratorio (Gammavet, con otro método), por lo que no se puede comparar directamente con los valores anteriores. El nefrólogo pidió repetirlo: el 1 dic 2026, en el mismo laboratorio, con la muestra tomada por punción y una orina igual de concentrada (densidad 1020 ambas veces), el UPC fue 0.24 y la proteína en orina bajó a la mitad (40.1 → 20.8). Ambos valores están dentro del rango del laboratorio (hasta 0.5) y en el tramo limítrofe según IRIS (0.2–0.5). El UPC varía de un día a otro, así que importa la tendencia de varios controles más que un valor aislado. El punto a vigilar es la infección urinaria recurrente: después de seis urocultivos negativos (mayo 2024 a junio 2025), la misma bacteria (E. coli) apareció en cuatro cultivos seguidos, de agosto 2025 a enero 2026. En noviembre ya mostraba sensibilidad reducida a dos antibióticos y en enero fue resistente a tres (Amoxi-Clav, Cefadroxilo y Gentamicina). Las infecciones urinarias repetidas pueden dañar los riñones, así que es importante seguirlas de cerca y completar siempre los tratamientos. El urocultivo del 12 nov 2026 (laboratorio Gammavet) fue negativo: no hubo desarrollo bacteriano a las 48 horas. Es el primer urocultivo negativo desde junio 2025. El urocultivo del 1 dic 2026 está pendiente."
           ]
         },
         "bloques": [
@@ -1109,6 +1112,11 @@ window.DATOS =
         "cuando": "Nov 2026 · 6 a 2 m",
         "texto": "Control completo con Hepatocan Forte en curso. Riñones: SDMA 21 ↑ (sube desde 14), Creatinina 1.4, NUS 23.9, Fósforo 2.9 (límite inferior). Hígado: ALT 238 ↑ (sigue bajando), FA 177 ↑, AST 52.2 ↑ (sube), GGT 3.5. Páncreas: PLI 210 ↑. Hemograma: Leucocitos 4570 ↓ (leucopenia moderada según el laboratorio), Hematocrito 53.9 y Hemoglobina 19.0 en rango. Electrolitos: Na 146.3 y K 4.8 en rango, Cl 117.9 ↑. T4 2.83 y TSH 0.28 en rango. Glucosa 86.1 (con fluoruro) y Calcio 10 en rango. Panel de coagulación normal. Orina (12 nov, por cistocentesis, primer examen en el laboratorio Gammavet): UPC 0.48 (rango hasta 0.5), proteínas 40.1 ↑ (rango 0–30), creatinina en orina 84.1. Urianálisis: leucocitos y eritrocitos 0–2 por campo, bacterias en muy escasa cantidad, cilindros hialinos +. Urocultivo: negativo (sin desarrollo bacteriano a las 48 horas).",
         "tono": "watch"
+      },
+      {
+        "cuando": "Dic 2026 · 6 a 3 m",
+        "texto": "Orina repetida a pedido del nefrólogo (1 dic, por punción, laboratorio Gammavet): UPC 0.24 (baja desde 0.48; limítrofe según IRIS), proteínas 20.8 (en rango 0–30), creatinina en orina 86.1. Urianálisis: proteínas negativas en la tira, densidad 1020, leucocitos y eritrocitos 0–2 por campo, bacterias en muy escasa cantidad, cilindros hialinos +. Urocultivo y ecografía abdominal pendientes.",
+        "tono": "watch"
       }
     ],
     "tendencias": [
@@ -1126,8 +1134,8 @@ window.DATOS =
       },
       {
         "t": "UPC",
-        "v": "→ En rango, subió",
-        "d": "1.55 → 0.12 → 0.48 (nov 26, otro laboratorio)",
+        "v": "→ En rango, limítrofe (IRIS)",
+        "d": "1.55 → 0.12 → 0.48 → 0.24 (dic 26)",
         "tono": "watch"
       },
       {
@@ -1157,6 +1165,8 @@ window.DATOS =
     ]
   },
   "archivos": [
+    {"id": 51, "cat": "orina", "catLabel": "Orina", "icon": "💧", "color": "#fbbf24", "dateLabel": "1 dic 2026", "codes": "Análisis Funcional de Orina", "pages": 1, "embedded": true, "images": ["archivos/51_01.webp"]},
+    {"id": 50, "cat": "orina", "catLabel": "Orina", "icon": "💧", "color": "#fbbf24", "dateLabel": "1 dic 2026", "codes": "Urianálisis", "pages": 1, "embedded": true, "images": ["archivos/50_01.webp"]},
     {"id": 49, "cat": "orina", "catLabel": "Urocultivo", "icon": "🧫", "color": "#fcd34d", "dateLabel": "12 nov 2026", "codes": "Urocultivo", "pages": 1, "embedded": true, "images": ["archivos/49_01.webp"]},
     {"id": 48, "cat": "orina", "catLabel": "Orina", "icon": "💧", "color": "#fbbf24", "dateLabel": "12 nov 2026", "codes": "Análisis Funcional de Orina", "pages": 1, "embedded": true, "images": ["archivos/48_01.webp"]},
     {"id": 47, "cat": "orina", "catLabel": "Orina", "icon": "💧", "color": "#fbbf24", "dateLabel": "12 nov 2026", "codes": "Urianálisis", "pages": 1, "embedded": true, "images": ["archivos/47_01.webp"]},
