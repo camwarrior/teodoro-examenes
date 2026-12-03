@@ -88,12 +88,13 @@
       "fecha": "2026-12-02",
       "servi": 370,
       "agregados": [],
-      "quedo": null,
-      "hasta": null,
+      "quedo": 197,
+      "hasta": "2026-12-02",
       "parcial": false,
       "nota": "",
       "peso_teo": null,
-      "creado": "2026-12-02T16:45:23.054Z"
+      "creado": "2026-12-02T16:45:23.054Z",
+      "cerrado": "2026-12-03T02:06:58.805Z"
     }
   ]
 }
