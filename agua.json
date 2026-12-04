@@ -101,12 +101,13 @@
       "fecha": "2026-12-03",
       "servi": 413,
       "agregados": [],
-      "quedo": null,
-      "hasta": null,
+      "quedo": 246,
+      "hasta": "2026-12-03",
       "parcial": false,
       "nota": "",
       "peso_teo": null,
-      "creado": "2026-12-03T14:24:53.066Z"
+      "creado": "2026-12-03T14:24:53.066Z",
+      "cerrado": "2026-12-04T01:53:32.974Z"
     }
   ]
 }
