@@ -345,12 +345,12 @@ window.DATOS =
           {
             "nivel": "watch",
             "titulo": "A vigilar",
-            "html": "<strong>SDMA:</strong> subió a 21 en noviembre 2026, sobre el rango (1–14), con la creatinina normal. <strong>Leucocitos:</strong> bajo el rango en noviembre 2026 (4570, leucopenia moderada según el laboratorio, con morfología normal). <strong>Páncreas:</strong> la PLI sigue activa desde 2023. <strong>Cálculos renales y barro biliar:</strong> presentes y en seguimiento por ecografía. <strong>Tiroides:</strong> la T4 había venido subiendo, pero desde agosto 2026 está de vuelta en rango (2.77 y 2.83 en noviembre); la TSH normal descarta hipotiroidismo. El eco cervical mostró la tiroides de tamaño conservado con leve hiperecogenicidad del lóbulo derecho (tiroiditis leve). Conviene seguir el control según indique la endocrinóloga. <strong>Electrolitos:</strong> sodio y potasio volvieron a rango en noviembre 2026; el cloro sigue alto (117.9). <strong>Fósforo:</strong> en el límite inferior (2.9 en octubre y noviembre 2026). <strong>Infecciones urinarias:</strong> la misma bacteria (E. coli) apareció en cuatro urocultivos seguidos (agosto 2025 a enero 2026) y en el de enero ya fue resistente a tres antibióticos; el urocultivo del 12 nov 2026 fue negativo."
+            "html": "<strong>SDMA:</strong> subió a 21 en noviembre 2026, sobre el rango (1–14), con la creatinina normal. <strong>Leucocitos:</strong> bajo el rango en noviembre 2026 (4570, leucopenia moderada según el laboratorio, con morfología normal). <strong>Páncreas:</strong> la PLI sigue activa desde 2023. <strong>Riñones en la ecografía:</strong> la del 1 dic 2026 informa evolución negativa respecto a junio 2025, con microcálculos en ambos riñones y leve dilatación de la pelvis renal; el barro biliar pasó a moderado. <strong>Tiroides:</strong> la T4 había venido subiendo, pero desde agosto 2026 está de vuelta en rango (2.77 y 2.83 en noviembre); la TSH normal descarta hipotiroidismo. El eco cervical mostró la tiroides de tamaño conservado con leve hiperecogenicidad del lóbulo derecho (tiroiditis leve). Conviene seguir el control según indique la endocrinóloga. <strong>Electrolitos:</strong> sodio y potasio volvieron a rango en noviembre 2026; el cloro sigue alto (117.9). <strong>Fósforo:</strong> en el límite inferior (2.9 en octubre y noviembre 2026). <strong>Infecciones urinarias:</strong> la misma bacteria (E. coli) apareció en cuatro urocultivos seguidos (agosto 2025 a enero 2026) y en el de enero ya fue resistente a tres antibióticos; los urocultivos del 12 nov y del 1 dic 2026 fueron negativos."
           },
           {
             "nivel": "alert",
             "titulo": "Conversar con la veterinaria",
-            "html": "<strong>Hígado:</strong> con Hepatocan Forte, la ALT bajó de 388 (agosto) a 252 (octubre) y a 238 (noviembre 2026), pero sigue elevada, la AST subió levemente y la ecografía muestra cambios grasos. Es el punto que más vale la pena plantear en el próximo control."
+            "html": "<strong>Hígado:</strong> con Hepatocan Forte, la ALT bajó de 388 (agosto) a 252 (octubre) y a 238 (noviembre 2026), pero sigue elevada, la AST subió levemente y la ecografía del 1 dic 2026 muestra el hígado más agrandado (hepatomegalia moderada; antes leve), de evolución negativa. Es el punto que más vale la pena plantear en el próximo control."
           }
         ],
         "nota": "Recuerda: este resumen es para ayudarte a entender los exámenes, no para reemplazar a tu veterinaria. Las decisiones de tratamiento siempre las toma ella con el examen físico de Teodoro."
@@ -402,7 +402,7 @@ window.DATOS =
           "titulo": "Conclusión renal",
           "nivel": "watch",
           "parrafos": [
-            "Teodoro tuvo una crisis renal aguda grave en mayo 2024 (SDMA 40, creatinina 4.0), pero se ha recuperado muy bien: pasó de AKI grado II a enfermedad crónica estable en etapa 1-2, con la creatinina normal (1.4 en noviembre 2026) y el UPC dentro del rango del laboratorio (0.24 en diciembre 2026, limítrofe según IRIS). En noviembre 2026, sin embargo, el SDMA subió a 21, sobre el rango (1–14) y su valor más alto desde agosto 2024, mientras la creatinina se mantuvo normal. Un solo valor no define una tendencia, pero es un punto para revisar con el nefrólogo; la evolución general de los riñones desde la crisis sigue siendo positiva."
+            "Teodoro tuvo una crisis renal aguda grave en mayo 2024 (SDMA 40, creatinina 4.0), pero se ha recuperado muy bien: pasó de AKI grado II a enfermedad crónica estable en etapa 1-2, con la creatinina normal (1.4 en noviembre 2026) y el UPC dentro del rango del laboratorio (0.24 en diciembre 2026, limítrofe según IRIS). En noviembre 2026, sin embargo, el SDMA subió a 21, sobre el rango (1–14) y su valor más alto desde agosto 2024, mientras la creatinina se mantuvo normal. Un solo valor no define una tendencia, pero es un punto para revisar con el nefrólogo; la evolución general de los riñones desde la crisis sigue siendo positiva. La ecografía del 1 dic 2026 informa una nefropatía bilateral leve a moderada de aspecto inflamatorio crónico, de evolución negativa respecto a junio 2025: la corteza se ve más alterada (ecogenicidad moderadamente aumentada; antes leve), la relación córtico-medular está levemente disminuida (antes normal), hay una leve dilatación de la pelvis en ambos riñones (0.28 y 0.24 cm) y microcálculos en ambos (al menos cinco en el izquierdo, de 0.07 a 0.19 cm; el mayor del derecho, de 0.11 cm). La ecografista plantea que la dilatación sugiere que Teodoro orina en abundancia (poliuria), sin descartar una inflamación de la pelvis renal (pielitis). Es otro punto para revisar con el nefrólogo, junto al SDMA."
           ]
         },
         "bloques": [
@@ -413,8 +413,8 @@ window.DATOS =
         "id": "orina",
         "nombre": "Orina",
         "estado": "watch",
-        "nota": "UPC 0.24 el 1 dic 2026 (0.48 el 12 nov), ambos en rango del laboratorio y limítrofes según IRIS. Urocultivo del 12 nov negativo; el del 1 dic, pendiente.",
-        "titular": "El UPC bajó de 0.48 (12 nov) a 0.24 (1 dic 2026), ambos dentro del rango del laboratorio (hasta 0.5), limítrofes según IRIS (0.2–0.5) y medidos en el mismo laboratorio (Gammavet). La E. coli apareció en cuatro urocultivos seguidos hasta enero 2026; el del 12 nov fue negativo y el del 1 dic está pendiente.",
+        "nota": "UPC 0.24 el 1 dic 2026 (0.48 el 12 nov), ambos en rango del laboratorio y limítrofes según IRIS. Urocultivos del 12 nov y 1 dic negativos.",
+        "titular": "El UPC bajó de 0.48 (12 nov) a 0.24 (1 dic 2026), ambos dentro del rango del laboratorio (hasta 0.5), limítrofes según IRIS (0.2–0.5) y medidos en el mismo laboratorio (Gammavet). La E. coli apareció en cuatro urocultivos seguidos hasta enero 2026; los del 12 nov y 1 dic 2026 fueron negativos.",
         "principal": "upc",
         "series": [
           "upc",
@@ -443,7 +443,7 @@ window.DATOS =
           "titulo": "Conclusión orina",
           "nivel": "watch",
           "parrafos": [
-            "El UPC mejoró muchísimo después de la crisis: de 1.55 en mayo 2024 a 0.12 (normal) en enero 2026. En el control del 12 nov 2026 fue 0.48, el primero en otro laboratorio (Gammavet, con otro método), por lo que no se puede comparar directamente con los valores anteriores. El nefrólogo pidió repetirlo: el 1 dic 2026, en el mismo laboratorio, con la muestra tomada por punción y una orina igual de concentrada (densidad 1020 ambas veces), el UPC fue 0.24 y la proteína en orina bajó a la mitad (40.1 → 20.8). Ambos valores están dentro del rango del laboratorio (hasta 0.5) y en el tramo limítrofe según IRIS (0.2–0.5). El UPC varía de un día a otro, así que importa la tendencia de varios controles más que un valor aislado. El punto a vigilar es la infección urinaria recurrente: después de seis urocultivos negativos (mayo 2024 a junio 2025), la misma bacteria (E. coli) apareció en cuatro cultivos seguidos, de agosto 2025 a enero 2026. En noviembre ya mostraba sensibilidad reducida a dos antibióticos y en enero fue resistente a tres (Amoxi-Clav, Cefadroxilo y Gentamicina). Las infecciones urinarias repetidas pueden dañar los riñones, así que es importante seguirlas de cerca y completar siempre los tratamientos. El urocultivo del 12 nov 2026 (laboratorio Gammavet) fue negativo: no hubo desarrollo bacteriano a las 48 horas. Es el primer urocultivo negativo desde junio 2025. El urocultivo del 1 dic 2026 está pendiente."
+            "El UPC mejoró muchísimo después de la crisis: de 1.55 en mayo 2024 a 0.12 (normal) en enero 2026. En el control del 12 nov 2026 fue 0.48, el primero en otro laboratorio (Gammavet, con otro método), por lo que no se puede comparar directamente con los valores anteriores. El nefrólogo pidió repetirlo: el 1 dic 2026, en el mismo laboratorio, con la muestra tomada por punción y una orina igual de concentrada (densidad 1020 ambas veces), el UPC fue 0.24 y la proteína en orina bajó a la mitad (40.1 → 20.8). Ambos valores están dentro del rango del laboratorio (hasta 0.5) y en el tramo limítrofe según IRIS (0.2–0.5). El UPC varía de un día a otro, así que importa la tendencia de varios controles más que un valor aislado. El punto a vigilar es la infección urinaria recurrente: después de seis urocultivos negativos (mayo 2024 a junio 2025), la misma bacteria (E. coli) apareció en cuatro cultivos seguidos, de agosto 2025 a enero 2026. En noviembre ya mostraba sensibilidad reducida a dos antibióticos y en enero fue resistente a tres (Amoxi-Clav, Cefadroxilo y Gentamicina). Las infecciones urinarias repetidas pueden dañar los riñones, así que es importante seguirlas de cerca y completar siempre los tratamientos. El urocultivo del 12 nov 2026 (laboratorio Gammavet) fue negativo: no hubo desarrollo bacteriano a las 48 horas. Es el primer urocultivo negativo desde junio 2025. El urocultivo del 1 dic 2026, de la misma muestra del UPC repetido, también fue negativo: dos cultivos negativos seguidos."
           ]
         },
         "bloques": [
@@ -455,7 +455,7 @@ window.DATOS =
         "nombre": "Hígado",
         "estado": "alert",
         "nota": "La ALT y la FA siguen bajando con Hepatocan Forte; la AST subió levemente.",
-        "titular": "Con Hepatocan Forte, la ALT y la FA siguen bajando (238 y 177 en noviembre 2026), pero siguen sobre el rango; la AST subió a 52.2. La ecografía muestra cambios grasos.",
+        "titular": "Con Hepatocan Forte, la ALT y la FA siguen bajando (238 y 177 en noviembre 2026), pero siguen sobre el rango; la AST subió a 52.2. La ecografía del 1 dic 2026 muestra el hígado más agrandado que antes (hepatomegalia moderada), con cambios grasos/vacuolares.",
         "principal": "alt",
         "series": [
           "alt",
@@ -485,7 +485,7 @@ window.DATOS =
           "titulo": "Conclusión hígado",
           "nivel": "alert",
           "parrafos": [
-            "Esta es el área que más conviene conversar con la veterinaria. La ALT está elevada de forma persistente: venía subiendo (311 en enero 2026 y 388 en agosto 2026) y en octubre 2026, en el control tras un mes de Hepatocan Forte indicado por endocrinología, bajó a 252, el primer descenso en más de un año. En noviembre 2026, con el tratamiento en curso, la ALT siguió bajando a 238 (todavía cerca de 3 veces sobre el límite) y la FA a 177, mientras la AST subió levemente, de 46.5 a 52.2. Esto coincide con lo que muestra la ecografía: un hígado agrandado con cambios grasos/esteroidales y bastante \"barro biliar\" en la vesícula. No es una urgencia inmediata, pero sí un punto de vigilancia activa que no debería pasarse por alto."
+            "Esta es el área que más conviene conversar con la veterinaria. La ALT está elevada de forma persistente: venía subiendo (311 en enero 2026 y 388 en agosto 2026) y en octubre 2026, en el control tras un mes de Hepatocan Forte indicado por endocrinología, bajó a 252, el primer descenso en más de un año. En noviembre 2026, con el tratamiento en curso, la ALT siguió bajando a 238 (todavía cerca de 3 veces sobre el límite) y la FA a 177, mientras la AST subió levemente, de 46.5 a 52.2. La ecografía del 1 dic 2026 informa hepatomegalia moderada (antes leve) con hepatopatía difusa moderada de aspecto infiltrativo vacuolar, de evolución negativa, y \"barro biliar\" moderado que ocupa dos tercios de la vesícula, de evolución levemente negativa. Es decir, la imagen del hígado empeoró mientras la ALT y la FA venían bajando con el tratamiento: un punto concreto para conversar con la veterinaria. No es una urgencia inmediata, pero sí un punto de vigilancia activa que no debería pasarse por alto."
           ]
         },
         "bloques": [
@@ -519,7 +519,7 @@ window.DATOS =
           "titulo": "Conclusión páncreas",
           "nivel": "watch",
           "parrafos": [
-            "El punto a seguir es la PLI: lleva activa desde 2023 y sigue rondando el límite (197–311), lo que indica que la inflamación del páncreas no está del todo resuelta y necesita seguimiento."
+            "El punto a seguir es la PLI: lleva activa desde 2023 y sigue rondando el límite (197–311), lo que indica que la inflamación del páncreas no está del todo resuelta y necesita seguimiento. En las ecografías, en cambio, el páncreas se ha visto siempre sin alteraciones, la última vez el 1 dic 2026."
           ]
         },
         "bloques": [
@@ -791,6 +791,13 @@ window.DATOS =
           "detalle": "Laboratorio Gammavet",
           "tono": "ok",
           "archivo": 49
+        },
+        {
+          "fecha": "1 dic 2026",
+          "resultado": "Negativo (48 h)",
+          "detalle": "Laboratorio Gammavet",
+          "tono": "ok",
+          "archivo": 52
         }
       ],
       "ecocardio_metricas": [
@@ -868,6 +875,21 @@ window.DATOS =
         "titulo": "Ecografías que describen el páncreas",
         "estudios": [
           {
+            "fecha": "1 dic 2026",
+            "archivo": 53,
+            "texto": "Imagen pancreática de tamaño dentro de rango (0.58 cm), homogénea, de ecogenicidad y bordes conservados."
+          },
+          {
+            "fecha": "28 ene 2026",
+            "archivo": 33,
+            "texto": "Imagen pancreática de aspecto homogéneo, ecogenicidad y tamaño conservado (RPD: 0.68 cm)."
+          },
+          {
+            "fecha": "5 jun 2025",
+            "archivo": 24,
+            "texto": "Imagen pancreática de aspecto homogéneo, ecogenicidad y tamaño conservado (RPD: 0.52 cm)."
+          },
+          {
             "fecha": "10 jul 2024",
             "archivo": 14,
             "texto": "Imagen pancreática con forma y posición conservados. Ecogenicidad y ecotextura conservada. Tamaño conservado. Grosor rama derecha: 5.63 mm."
@@ -883,7 +905,7 @@ window.DATOS =
             "texto": "Páncreas isoecoico respecto al tejido circundante, espesor normal."
           }
         ],
-        "nota": "Las ecografías de jun 2025 (archivos 24 y 25) y ene 2026 (archivos 33 y 34) no describen el páncreas."
+        "nota": "En todas las ecografías el páncreas se ve sin alteraciones. Las medidas van tal como vienen en cada informe: en mm en 2024 y en cm desde 2025 (RPD = rama pancreática derecha)."
       }
     },
     "hitos": [
@@ -968,7 +990,7 @@ window.DATOS =
         {
           "fecha": "28 ene 2026",
           "titulo": "Ecografía abdominal · control",
-          "texto": "R. izquierdo 3.23 cm con pielectasia leve (0.19 cm) y ≥3 nefrolitos (mayor 0.21 cm). R. derecho 2.60 cm reducido, bordes irregulares, pielectasia (0.11 cm) con microlitos. Hígado aumentado, hepatopatía vacuolar moderada. Barro biliar ocupando 2/3 de cavidad. Sin evolución negativa vs jun 2025.",
+          "texto": "R. izquierdo 3.23 cm con pielectasia leve (0.19 cm) y ≥3 nefrolitos (mayor 0.21 cm). R. derecho 2.60 cm reducido, bordes irregulares, pielectasia (0.11 cm) con microlitos. Hígado aumentado, hepatopatía vacuolar moderada. Barro biliar ocupando 2/3 de cavidad. Nefropatía de evolución negativa vs jun 2025; hígado y barro biliar sin evolución.",
           "etiqueta": "Progresión renal vigilada",
           "tono": "watch",
           "archivos": [
@@ -995,6 +1017,21 @@ window.DATOS =
             "rinones",
             "higado"
           ]
+        },
+        {
+          "fecha": "1 dic 2026",
+          "titulo": "Ecografía abdominal · control",
+          "texto": "R. izquierdo 2.89 cm, pielectasia (0.28 cm) y al menos 5 microlitos (0.07–0.19 cm). R. derecho 2.87 cm, pielectasia (0.24 cm) y múltiples microlitos (mayor 0.11 cm). Ecogenicidad cortical moderadamente aumentada y relación córtico-medular levemente disminuida en ambos. Hepatomegalia moderada con hepatopatía vacuolar. Barro biliar moderado (2/3 de la vesícula). Enteropatía yeyunal leve; engrosamiento duodenal remitido. Páncreas, bazo y adrenales normales. Evolución negativa vs jun 2025 en riñones e hígado.",
+          "etiqueta": "Evolución negativa",
+          "tono": "watch",
+          "archivos": [
+            53,
+            54
+          ],
+          "organos": [
+            "rinones",
+            "higado"
+          ]
         }
       ],
       "definiciones": [
@@ -1015,7 +1052,7 @@ window.DATOS =
         "titulo": "Conclusión imágenes",
         "nivel": "watch",
         "parrafos": [
-          "Las ecografías cuentan la historia completa: del riñón con una masa en plena crisis de 2024 se pasó a una enfermedad renal crónica estable, aunque con cálculos renales y leve dilatación que conviene seguir. Lo que más ha cambiado es el hígado y la vesícula (más graso, con barro biliar abundante), coherente con la ALT elevada de la pestaña de hígado. La radiografía de mayo 2026 no mostró nada nuevo ni alarmante, lo cual es tranquilizador."
+          "Las ecografías cuentan la historia completa: del riñón con una masa en plena crisis de 2024 se pasó a una enfermedad renal crónica estable, aunque con cálculos renales y leve dilatación que conviene seguir. Lo que más ha cambiado es el hígado y la vesícula (más graso, con barro biliar abundante), coherente con la ALT elevada de la pestaña de hígado. La radiografía de mayo 2026 no mostró nada nuevo ni alarmante. La ecografía del 1 dic 2026 (misma ecografista que en junio 2025 y enero 2026) informa evolución negativa en los riñones (más microcálculos y la corteza más alterada) y en el hígado (más agrandado), con el páncreas, el bazo y las adrenales normales."
         ]
       },
       "tiroides": {
@@ -1115,7 +1152,7 @@ window.DATOS =
       },
       {
         "cuando": "Dic 2026 · 6 a 3 m",
-        "texto": "Orina repetida a pedido del nefrólogo (1 dic, por punción, laboratorio Gammavet): UPC 0.24 (baja desde 0.48; limítrofe según IRIS), proteínas 20.8 (en rango 0–30), creatinina en orina 86.1. Urianálisis: proteínas negativas en la tira, densidad 1020, leucocitos y eritrocitos 0–2 por campo, bacterias en muy escasa cantidad, cilindros hialinos +. Urocultivo y ecografía abdominal pendientes.",
+        "texto": "Orina repetida a pedido del nefrólogo (1 dic, por punción, laboratorio Gammavet): UPC 0.24 (baja desde 0.48; limítrofe según IRIS), proteínas 20.8 (en rango 0–30), creatinina en orina 86.1. Urianálisis: proteínas negativas en la tira, densidad 1020, leucocitos y eritrocitos 0–2 por campo, bacterias en muy escasa cantidad, cilindros hialinos +. Urocultivo negativo (sin desarrollo bacteriano a las 48 horas). Ecografía abdominal (1 dic): nefropatía bilateral leve a moderada de evolución negativa vs jun 2025, pielectasia leve y microcálculos en ambos riñones; hepatomegalia moderada (antes leve) con hepatopatía vacuolar; barro biliar moderado; enteropatía yeyunal leve; engrosamiento duodenal remitido; páncreas, bazo y adrenales normales.",
         "tono": "watch"
       }
     ],
@@ -1152,7 +1189,7 @@ window.DATOS =
       },
       {
         "t": "ITU E. coli",
-        "v": "→ Negativo en nov 2026",
+        "v": "→ Negativo en nov y dic 2026",
         "d": "Tras 4 urocultivos seguidos con E. coli (ago 2025 – ene 2026)",
         "tono": "watch"
       },
@@ -1165,6 +1202,9 @@ window.DATOS =
     ]
   },
   "archivos": [
+    {"id": 54, "cat": "eco", "catLabel": "Ecografía abdominal", "icon": "📡", "color": "#60a5fa", "dateLabel": "1 dic 2026", "codes": "Estudio de imágenes", "pages": 4, "embedded": true, "images": ["archivos/54_01.webp", "archivos/54_02.webp", "archivos/54_03.webp", "archivos/54_04.webp"]},
+    {"id": 53, "cat": "eco", "catLabel": "Informe ecográfico abdominal", "icon": "📡", "color": "#60a5fa", "dateLabel": "1 dic 2026", "codes": "Descripción y conclusiones", "pages": 2, "embedded": true, "images": ["archivos/53_01.webp", "archivos/53_02.webp"]},
+    {"id": 52, "cat": "orina", "catLabel": "Urocultivo", "icon": "🧫", "color": "#fcd34d", "dateLabel": "1 dic 2026", "codes": "Urocultivo", "pages": 1, "embedded": true, "images": ["archivos/52_01.webp"]},
     {"id": 51, "cat": "orina", "catLabel": "Orina", "icon": "💧", "color": "#fbbf24", "dateLabel": "1 dic 2026", "codes": "Análisis Funcional de Orina", "pages": 1, "embedded": true, "images": ["archivos/51_01.webp"]},
     {"id": 50, "cat": "orina", "catLabel": "Orina", "icon": "💧", "color": "#fbbf24", "dateLabel": "1 dic 2026", "codes": "Urianálisis", "pages": 1, "embedded": true, "images": ["archivos/50_01.webp"]},
     {"id": 49, "cat": "orina", "catLabel": "Urocultivo", "icon": "🧫", "color": "#fcd34d", "dateLabel": "12 nov 2026", "codes": "Urocultivo", "pages": 1, "embedded": true, "images": ["archivos/49_01.webp"]},

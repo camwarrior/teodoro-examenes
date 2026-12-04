@@ -190,6 +190,7 @@ def guess_date(text):
     for p in [r"FECHA RECEPCION[:\s]*(\d{1,2})[/-](\d{1,2})[/-](\d{4})",
               r"Recepci[oó]n Muestra\s*:\s*(\d{1,2})[/-](\d{1,2})[/-](\d{4})",  # Gammavet
               r"Fecha de estudio[:\s]*(\d{1,2})[/-](\d{1,2})[/-](\d{4})",
+              r"Fecha examen[:\s]*(\d{1,2})[/-](\d{1,2})[/-](\d{4})",  # imágenes de ecografía (Esaote)
               r"Fecha[:\s]*(\d{1,2})[/-](\d{1,2})[/-](\d{4})"]:
         m = re.search(p, text, re.I)
         if m:
