@@ -485,7 +485,7 @@ window.DATOS =
           "titulo": "Conclusión hígado",
           "nivel": "alert",
           "parrafos": [
-            "Esta es el área que más conviene conversar con la veterinaria. La ALT está elevada de forma persistente: venía subiendo (311 en enero 2026 y 388 en agosto 2026) y en octubre 2026, en el control tras un mes de Hepatocan Forte indicado por endocrinología, bajó a 252, el primer descenso en más de un año. En noviembre 2026, con el tratamiento en curso, la ALT siguió bajando a 238 (todavía cerca de 3 veces sobre el límite) y la FA a 177, mientras la AST subió levemente, de 46.5 a 52.2. La ecografía del 1 dic 2026 informa hepatomegalia moderada (antes leve) con hepatopatía difusa moderada de aspecto infiltrativo vacuolar, de evolución negativa, y \"barro biliar\" moderado que ocupa dos tercios de la vesícula, de evolución levemente negativa. Es decir, la imagen del hígado empeoró mientras la ALT y la FA venían bajando con el tratamiento: un punto concreto para conversar con la veterinaria. No es una urgencia inmediata, pero sí un punto de vigilancia activa que no debería pasarse por alto."
+            "Esta es el área que más conviene conversar con la veterinaria. La ALT está elevada de forma persistente: venía subiendo (311 en enero 2026 y 388 en agosto 2026) y en octubre 2026, en el control tras un mes de Hepatocan Forte indicado por endocrinología, bajó a 252, el primer descenso en más de un año. En noviembre 2026, con el tratamiento en curso, la ALT siguió bajando a 238 (todavía cerca de 3 veces sobre el límite) y la FA a 177, mientras la AST subió levemente, de 46.5 a 52.2. La ecografía del 1 dic 2026 informa hepatomegalia moderada (antes leve) con hepatopatía difusa moderada de aspecto infiltrativo vacuolar, de evolución negativa, y \"barro biliar\" moderado (en la descripción, contenido ecogénico que ocupa dos tercios de la vesícula), de evolución levemente negativa. Es decir, la imagen del hígado empeoró mientras la ALT y la FA venían bajando con el tratamiento: un punto concreto para conversar con la veterinaria. No es una urgencia inmediata, pero sí un punto de vigilancia activa que no debería pasarse por alto."
           ]
         },
         "bloques": [
@@ -990,7 +990,7 @@ window.DATOS =
         {
           "fecha": "28 ene 2026",
           "titulo": "Ecografía abdominal · control",
-          "texto": "R. izquierdo 3.23 cm con pielectasia leve (0.19 cm) y ≥3 nefrolitos (mayor 0.21 cm). R. derecho 2.60 cm reducido, bordes irregulares, pielectasia (0.11 cm) con microlitos. Hígado aumentado, hepatopatía vacuolar moderada. Barro biliar ocupando 2/3 de cavidad. Nefropatía de evolución negativa vs jun 2025; hígado y barro biliar sin evolución.",
+          "texto": "R. izquierdo 3.23 cm con pielectasia leve (0.19 cm) y ≥3 nefrolitos (mayor 0.21 cm). R. derecho 2.60 cm reducido, bordes irregulares, pielectasia (0.11 cm) con microlitos. Hígado aumentado, hepatopatía vacuolar moderada. Barro biliar leve a moderado (en la descripción, contenido ecogénico que ocupa 2/3 de la cavidad). Nefropatía de evolución negativa vs jun 2025; hígado y barro biliar sin evolución.",
           "etiqueta": "Progresión renal vigilada",
           "tono": "watch",
           "archivos": [
@@ -1021,7 +1021,7 @@ window.DATOS =
         {
           "fecha": "1 dic 2026",
           "titulo": "Ecografía abdominal · control",
-          "texto": "R. izquierdo 2.89 cm, pielectasia (0.28 cm) y al menos 5 microlitos (0.07–0.19 cm). R. derecho 2.87 cm, pielectasia (0.24 cm) y múltiples microlitos (mayor 0.11 cm). Ecogenicidad cortical moderadamente aumentada y relación córtico-medular levemente disminuida en ambos. Hepatomegalia moderada con hepatopatía vacuolar. Barro biliar moderado (2/3 de la vesícula). Enteropatía yeyunal leve; engrosamiento duodenal remitido. Páncreas, bazo y adrenales normales. Evolución negativa vs jun 2025 en riñones e hígado.",
+          "texto": "R. izquierdo 2.89 cm, pielectasia (0.28 cm) y al menos 5 microlitos (0.07–0.19 cm). R. derecho 2.87 cm, pielectasia (0.24 cm) y múltiples microlitos (mayor 0.11 cm). Ecogenicidad cortical moderadamente aumentada y relación córtico-medular levemente disminuida en ambos. Hepatomegalia moderada con hepatopatía vacuolar. Barro biliar moderado (en la descripción, contenido ecogénico que ocupa dos tercios de la vesícula). Enteropatía yeyunal leve; engrosamiento duodenal remitido. Páncreas, bazo y adrenales normales. Evolución negativa vs jun 2025 en riñones e hígado.",
           "etiqueta": "Evolución negativa",
           "tono": "watch",
           "archivos": [
@@ -1117,7 +1117,7 @@ window.DATOS =
       },
       {
         "cuando": "Ene 2026 · 5 a 5 m",
-        "texto": "SDMA 14 (vuelve al límite). UPC 0.12 (normal), sin proteinuria. ALT 311 ↑↑, FA 213 ↑, Calcio 8.4 ↓. PLI 197. Ecografía: progresión renal y barro biliar 2/3. Urocultivo: E. coli por 4ª vez seguida, resistente a Amoxi-Clav, Cefadroxilo y Gentamicina.",
+        "texto": "SDMA 14 (vuelve al límite). UPC 0.12 (normal), sin proteinuria. ALT 311 ↑↑, FA 213 ↑, Calcio 8.4 ↓. PLI 197. Ecografía: progresión renal y barro biliar leve a moderado. Urocultivo: E. coli por 4ª vez seguida, resistente a Amoxi-Clav, Cefadroxilo y Gentamicina.",
         "tono": "alert"
       },
       {
