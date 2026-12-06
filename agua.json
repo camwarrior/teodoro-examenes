@@ -121,6 +121,18 @@
       "peso_teo": null,
       "creado": "2026-12-05T01:53:10.817Z",
       "cerrado": "2026-12-05T01:53:15.669Z"
+    },
+    {
+      "id": "2026-12-05",
+      "fecha": "2026-12-05",
+      "servi": 397,
+      "agregados": [],
+      "quedo": null,
+      "hasta": null,
+      "parcial": false,
+      "nota": "",
+      "peso_teo": null,
+      "creado": "2026-12-06T02:05:47.677Z"
     }
   ]
 }
