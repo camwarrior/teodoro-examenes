@@ -127,12 +127,13 @@
       "fecha": "2026-12-05",
       "servi": 397,
       "agregados": [],
-      "quedo": null,
-      "hasta": null,
+      "quedo": 235,
+      "hasta": "2026-12-05",
       "parcial": false,
       "nota": "",
       "peso_teo": null,
-      "creado": "2026-12-06T02:05:47.677Z"
+      "creado": "2026-12-06T02:05:47.677Z",
+      "cerrado": "2026-12-06T02:06:00.829Z"
     }
   ]
 }
