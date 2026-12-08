@@ -166,6 +166,48 @@ def main():
                 if a_ in ids and ids[a_]["dateLabel"] != x["fecha"]:
                     err.append(f"{ruta} {x['fecha']}: archivo {a_} es del {ids[a_]['dateLabel']}")
 
+    # ---- ecografías comparadas (contenido.imagenes.eco_comparada) ----
+    EC = C.get("imagenes", {}).get("eco_comparada")
+    if EC:
+        ests = EC.get("estudios", [])
+        ne = len(ests)
+        if ne < 2: err.append("eco_comparada: necesita al menos 2 estudios")
+        fec = []
+        for e in ests:
+            r = f"eco_comparada {e.get('fecha')}"
+            iso = iso_de_label(e.get("fecha", ""))
+            if not iso: err.append(f"{r}: la fecha debe ser tipo '5 jun 2025'")
+            else: fec.append(iso)
+            if not e.get("archivos"): err.append(f"{r}: falta la lista 'archivos'"); continue
+            chk_arch(e["archivos"], "eco_comparada")
+            for a_ in e["archivos"]:
+                if a_ in ids and ids[a_]["dateLabel"] != e["fecha"]:
+                    err.append(f"{r}: archivo {a_} es del {ids[a_]['dateLabel']}")
+                if a_ in ids and ids[a_]["cat"] != "eco":
+                    err.append(f"{r}: archivo {a_} no es una ecografía (cat {ids[a_]['cat']})")
+            if "peso" in e and (isinstance(e["peso"], bool) or not isinstance(e["peso"], (int, float)) or e["peso"] <= 0):
+                err.append(f"{r}: peso debe ser un número en kg")
+        if fec != sorted(fec): err.append("eco_comparada: los estudios deben ir en orden cronológico")
+        for g in EC.get("grupos", []):
+            r = f"eco_comparada '{g.get('nombre')}'"
+            if g.get("area") is not None and g["area"] not in org_ids:
+                err.append(f"{r}: área '{g['area']}' no es una ficha")
+            if ("filas" in g) == ("conclusion" in g):
+                err.append(f"{r}: debe tener 'filas' o 'conclusion' (solo uno)")
+            for f in g.get("filas", []):
+                v = f.get("v", [])
+                if len(v) != ne: err.append(f"{r} / {f.get('p')}: tiene {len(v)} celdas y debe tener {ne}")
+                if not f.get("p") or any(not isinstance(x, str) or not x.strip() for x in v):
+                    err.append(f"{r} / {f.get('p')}: nombre o celda vacía")
+            if "conclusion" in g:
+                if len(g["conclusion"]) != ne: err.append(f"{r}: tiene {len(g['conclusion'])} conclusiones y debe tener {ne}")
+                for c in g["conclusion"]:
+                    if not c: err.append(f"{r}: conclusión vacía")
+                    for it in c:
+                        if not str(it.get("texto", "")).strip(): err.append(f"{r}: ítem sin texto")
+                        if ("evolucion" in it) != ("tono" in it): err.append(f"{r}: 'evolucion' y 'tono' van juntos")
+                        if it.get("tono") not in (None, "ok", "watch", "alert", "neutral"): err.append(f"{r}: tono '{it.get('tono')}' no válido")
+
     # ---- versión (caché) ----
     ultima = max(fechas_ok) if fechas_ok else None
     if D.get("version") != ultima:

@@ -931,6 +931,415 @@ window.DATOS =
       }
     ],
     "imagenes": {
+      "eco_comparada": {
+        "titulo": "Ecografías abdominales comparadas",
+        "ecografista": "Belén Guzmán",
+        "nota": "Descripciones y medidas copiadas de cada informe; la edad se calcula desde el nacimiento y el peso es el anotado en el ecógrafo. Las etiquetas repiten lo que dice el informe sobre la evolución.",
+        "estudios": [
+          {
+            "fecha": "5 jun 2025",
+            "archivos": [
+              24,
+              25
+            ],
+            "peso": 3.6
+          },
+          {
+            "fecha": "28 ene 2026",
+            "archivos": [
+              33,
+              34
+            ],
+            "peso": 4.2
+          },
+          {
+            "fecha": "1 dic 2026",
+            "archivos": [
+              53,
+              54
+            ],
+            "peso": 3.9
+          }
+        ],
+        "grupos": [
+          {
+            "nombre": "Riñón izquierdo",
+            "area": "rinones",
+            "filas": [
+              {
+                "p": "Largo",
+                "v": [
+                  "3.12 cm (tamaño normal)",
+                  "3.23 cm (tamaño normal)",
+                  "2.89 cm"
+                ]
+              },
+              {
+                "p": "Bordes",
+                "v": [
+                  "Levemente irregulares",
+                  "Levemente irregulares",
+                  "Levemente irregulares"
+                ]
+              },
+              {
+                "p": "Ecogenicidad cortical",
+                "v": [
+                  "Incremento leve",
+                  "Incremento leve",
+                  "Incremento moderado"
+                ]
+              },
+              {
+                "p": "Relación córtico-medular",
+                "v": [
+                  "Normal, límite difuso",
+                  "Normal, límite mal definido",
+                  "Levemente disminuida, límite levemente mal definido"
+                ]
+              },
+              {
+                "p": "Pelvis renal",
+                "v": [
+                  "Dilatación leve, 0.16 cm",
+                  "Dilatación leve, 0.19 cm",
+                  "Dilatada, 0.28 cm"
+                ]
+              },
+              {
+                "p": "Cálculos",
+                "v": [
+                  "Una estructura con sombra acústica de 0.18 cm, asociada a sedimento",
+                  "Al menos 3 estructuras con sombra acústica, la mayor de 0.21 cm, asociadas a sedimento",
+                  "Al menos 5 microlitos, de 0.07 a 0.19 cm"
+                ]
+              }
+            ]
+          },
+          {
+            "nombre": "Riñón derecho",
+            "area": "rinones",
+            "filas": [
+              {
+                "p": "Largo",
+                "v": [
+                  "3.09 cm (tamaño normal)",
+                  "2.60 cm (tamaño disminuido)",
+                  "2.87 cm"
+                ]
+              },
+              {
+                "p": "Bordes",
+                "v": [
+                  "No los describe",
+                  "Irregulares",
+                  "Levemente irregulares"
+                ]
+              },
+              {
+                "p": "Ecogenicidad cortical",
+                "v": [
+                  "Incremento leve",
+                  "Incremento leve",
+                  "Incremento moderado"
+                ]
+              },
+              {
+                "p": "Relación córtico-medular",
+                "v": [
+                  "Normal, límite difuso",
+                  "Normal, límite mal definido",
+                  "Levemente disminuida, límite levemente mal definido"
+                ]
+              },
+              {
+                "p": "Pelvis renal",
+                "v": [
+                  "Dilatación leve, 0.23 cm",
+                  "Dilatación leve, 0.11 cm",
+                  "Dilatada, 0.24 cm"
+                ]
+              },
+              {
+                "p": "Cálculos",
+                "v": [
+                  "No los describe",
+                  "Múltiples microlitos, el mayor de 0.12 cm",
+                  "Múltiples microlitos, el mayor de 0.11 cm"
+                ]
+              }
+            ]
+          },
+          {
+            "nombre": "Conclusión renal",
+            "area": "rinones",
+            "conclusion": [
+              [
+                {
+                  "texto": "Nefropatía bilateral leve de aspecto inflamatorio, sugerente de proceso crónico, con pielectasia leve bilateral, nefrolito y sedimento renal"
+                }
+              ],
+              [
+                {
+                  "texto": "Nefropatía bilateral leve a moderada de aspecto inflamatorio, sugerente de proceso crónico, con pielectasia leve (sugerente de poliuria, sin descartar pielitis), nefrolitiasis y sedimento renal",
+                  "evolucion": "Evolución negativa vs jun 2025",
+                  "tono": "watch"
+                }
+              ],
+              [
+                {
+                  "texto": "Nefropatía bilateral leve a moderada de aspecto inflamatorio crónico, con micronefrolitiasis bilateral",
+                  "evolucion": "Evolución negativa vs jun 2025",
+                  "tono": "watch"
+                },
+                {
+                  "texto": "Pielectasia bilateral leve, sugerente de poliuria, sin descartar pielitis",
+                  "evolucion": "Levemente negativa",
+                  "tono": "watch"
+                }
+              ]
+            ]
+          },
+          {
+            "nombre": "Vejiga, próstata y testículos",
+            "area": null,
+            "filas": [
+              {
+                "p": "Vejiga",
+                "v": [
+                  "Semipletórica, contenido anecoico, sin sedimento, pared conservada",
+                  "Semipletórica, contenido anecoico, sin sedimento, pared conservada (0.19 cm)",
+                  "Semidistendida, contenido anecoico homogéneo, pared conservada"
+                ]
+              },
+              {
+                "p": "Próstata",
+                "v": [
+                  "2.70 cm, tamaño y arquitectura conservados",
+                  "2.23 cm, tamaño y arquitectura conservados",
+                  "2.62 cm, tamaño dentro de rango, bilobulada y simétrica"
+                ]
+              },
+              {
+                "p": "Testículos",
+                "v": [
+                  "En el escroto, forma, tamaño y arquitectura conservados",
+                  "En el escroto, forma, tamaño y arquitectura conservados",
+                  "En el escroto, forma y tamaño normales (izq 1.96 cm; der 2.05 cm)"
+                ]
+              }
+            ]
+          },
+          {
+            "nombre": "Hígado y vesícula biliar",
+            "area": "higado",
+            "filas": [
+              {
+                "p": "Tamaño del hígado",
+                "v": [
+                  "Aumentado",
+                  "Aumentado",
+                  "Moderadamente aumentado"
+                ]
+              },
+              {
+                "p": "Bordes",
+                "v": [
+                  "Lisos y redondeados",
+                  "Lisos y redondeados",
+                  "Lisos y redondeados"
+                ]
+              },
+              {
+                "p": "Parénquima",
+                "v": [
+                  "Homogéneo, ecotextura granular fina, ecogenicidad marcadamente aumentada",
+                  "Homogéneo, ecotextura granular fina, ecogenicidad marcadamente aumentada",
+                  "Homogéneo, ecotextura granular fina, ecogenicidad marcadamente aumentada"
+                ]
+              },
+              {
+                "p": "Atenuación del haz",
+                "v": [
+                  "Presente",
+                  "Presente",
+                  "Moderada"
+                ]
+              },
+              {
+                "p": "Vasos",
+                "v": [
+                  "Patrón vascular conservado",
+                  "Patrón vascular conservado",
+                  "Patrón vascular conservado"
+                ]
+              },
+              {
+                "p": "Vesícula: pared",
+                "v": [
+                  "Distendida, pared normal",
+                  "Distendida, pared normal",
+                  "Distendida, pared normal"
+                ]
+              },
+              {
+                "p": "Vesícula: contenido (descripción)",
+                "v": [
+                  "Ecogénico homogéneo en suspensión",
+                  "Ecogénico homogéneo granular fino, precipitado y en suspensión, ocupa 2/3 de la cavidad",
+                  "Ecogénico en suspensión, de aspecto flocular, ocupa dos tercios de la cavidad"
+                ]
+              }
+            ]
+          },
+          {
+            "nombre": "Conclusión hepática y biliar",
+            "area": "higado",
+            "conclusion": [
+              [
+                {
+                  "texto": "Hepatomegalia leve con hepatopatía difusa moderada de aspecto infiltrativo vacuolar (esteroidal/graso)"
+                },
+                {
+                  "texto": "Barro biliar leve a moderado"
+                }
+              ],
+              [
+                {
+                  "texto": "Hepatomegalia leve con hepatopatía difusa moderada de aspecto infiltrativo vacuolar (esteroidal/graso)",
+                  "evolucion": "Sin evolución",
+                  "tono": "neutral"
+                },
+                {
+                  "texto": "Barro biliar leve a moderado",
+                  "evolucion": "Sin evolución",
+                  "tono": "neutral"
+                }
+              ],
+              [
+                {
+                  "texto": "Hepatomegalia moderada con hepatopatía difusa moderada de aspecto infiltrativo vacuolar",
+                  "evolucion": "Evolución negativa",
+                  "tono": "watch"
+                },
+                {
+                  "texto": "Barro biliar moderado",
+                  "evolucion": "Levemente negativa",
+                  "tono": "watch"
+                }
+              ]
+            ]
+          },
+          {
+            "nombre": "Páncreas, bazo y adrenales",
+            "area": null,
+            "filas": [
+              {
+                "p": "Páncreas",
+                "v": [
+                  "0.52 cm (RPD), aspecto homogéneo, ecogenicidad y tamaño conservados",
+                  "0.68 cm (RPD), aspecto homogéneo, ecogenicidad y tamaño conservados",
+                  "0.58 cm, tamaño dentro de rango, homogéneo, ecogenicidad y bordes conservados"
+                ]
+              },
+              {
+                "p": "Bazo",
+                "v": [
+                  "Tamaño normal, homogéneo, contornos lisos y aguzados",
+                  "Tamaño normal, homogéneo, contornos lisos y aguzados",
+                  "Tamaño normal, contornos lisos y aguzados, hiperecoico homogéneo, granulado fino"
+                ]
+              },
+              {
+                "p": "Adrenales izq / der",
+                "v": [
+                  "0.38 / 0.45 cm, en rango normal",
+                  "0.37 / 0.46 cm, en rango normal",
+                  "0.40 / 0.49 cm, dentro de rango"
+                ]
+              }
+            ]
+          },
+          {
+            "nombre": "Tubo digestivo",
+            "area": null,
+            "filas": [
+              {
+                "p": "Estómago (pared)",
+                "v": [
+                  "0.28 cm, normal",
+                  "0.25 cm, normal",
+                  "0.29 cm, dentro de rango"
+                ]
+              },
+              {
+                "p": "Duodeno (pared)",
+                "v": [
+                  "0.47 cm, aumentada",
+                  "0.37 cm, normal",
+                  "0.35 cm, dentro de rango"
+                ]
+              },
+              {
+                "p": "Yeyuno (pared)",
+                "v": [
+                  "0.38 cm, aumentada",
+                  "0.29 cm, normal",
+                  "Algunas asas 0.29 cm (dentro de rango) y otras 0.41 cm (levemente aumentada)"
+                ]
+              },
+              {
+                "p": "Colon",
+                "v": [
+                  "Pared normal, contenido semisólido",
+                  "Pared normal, contenido semisólido",
+                  "Pared normal, contenido habitual"
+                ]
+              }
+            ]
+          },
+          {
+            "nombre": "Conclusión digestiva",
+            "area": null,
+            "conclusion": [
+              [
+                {
+                  "texto": "Enteropatía duodeno-yeyunal leve de aspecto inflamatorio"
+                }
+              ],
+              [
+                {
+                  "texto": "Enteropatía remitida"
+                }
+              ],
+              [
+                {
+                  "texto": "Enteropatía yeyunal multifocal leve de aspecto inflamatorio"
+                },
+                {
+                  "texto": "Engrosamiento mural duodenal",
+                  "evolucion": "Remitido",
+                  "tono": "ok"
+                }
+              ]
+            ]
+          },
+          {
+            "nombre": "Resto del abdomen",
+            "area": null,
+            "filas": [
+              {
+                "p": "Linfonodos, masas, líquido libre",
+                "v": [
+                  "Sin linfonodos comprometidos, sin masas ni líquido libre",
+                  "Sin linfonodos comprometidos, sin masas ni líquido libre",
+                  "Linfonódulos sin alteraciones, sin masas ni líquido libre"
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "estudios": [
         {
           "fecha": "2 ene 2024",
