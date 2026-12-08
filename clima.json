@@ -160,9 +160,7 @@
   "ultimo_intento": {
     "cuando": "2026-12-07T21:47-03:00",
     "ok": true,
-    "nuevos": [
-      "2026-12-06: mín 12.3, máx 28.0 (resumen diario)"
-    ],
+    "nuevos": [],
     "avisos": [],
     "faltan": []
   }
