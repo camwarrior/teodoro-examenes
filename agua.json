@@ -152,7 +152,12 @@
       "id": "2026-12-07",
       "fecha": "2026-12-07",
       "servi": 327,
-      "agregados": [],
+      "agregados": [
+        {
+          "ml": 129,
+          "momento": "2026-12-08T00:47:35.400Z"
+        }
+      ],
       "quedo": null,
       "hasta": null,
       "parcial": false,
