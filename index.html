@@ -354,7 +354,8 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-si
 .eco-t .ev{display:inline-block;margin:2px 0 0 4px;padding:0 8px;border-radius:999px;font-size:12px;line-height:18px;font-weight:600;max-width:100%}
 .eco-t .ev.watch{background:var(--watch-bg);color:var(--watch)}.eco-t .ev.alert{background:var(--alert-bg);color:var(--alert)}
 .eco-t .ev.ok{background:var(--ok-bg);color:var(--ok)}.eco-t .ev.neutral{background:#ECEEEA;color:#454B51}
-.eco .eco-nota{padding:10px 18px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line2)}
+.eco .eco-nota{display:none;margin:0;padding:10px 18px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line2)}
+.eco.open .eco-nota{display:block}
 @media(max-width:979px){.eco .eco-bar{padding:12px 14px}.eco .eco-bar .btn{width:100%;justify-content:center}.eco{scroll-margin-top:84px}.eco-t{min-width:620px}.eco-t col.c0{width:122px}.eco .eco-nota{padding:10px 14px 12px}}
 </style>
 </head>
@@ -835,7 +836,7 @@ function ecoHtml(area){
       h+='<tr><th scope="row">'+esc(f.p)+'</th>'+f.v.map(function(v){return '<td>'+prose(esc(v))+'</td>';}).join('')+'</tr>';
     });
   });
-  h+='</tbody></table><p class="eco-nota">'+prose(esc(E.nota))+'</p></div></div></div>';
+  h+='</tbody></table></div><p class="eco-nota">'+prose(esc(E.nota))+'</p></div></div>';
   return h;
 }
 
