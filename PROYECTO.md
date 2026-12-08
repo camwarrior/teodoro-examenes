@@ -45,6 +45,14 @@ Tema claro de ficha clínica (fondo `#F3F4F1`, tinta `#16191B`, azul de series `
 
 5. **Archivos:** lista por año con filtros por tipo y el visor (ver sección dedicada).
 
+**Orden de las listas:** todo lo que es un registro con fecha se muestra del más reciente al más antiguo: diagnósticos IRIS, urocultivos, ecocardiografías/ECG, imágenes relacionadas, ecografías del páncreas, exámenes de cada ficha, línea de tiempo, Imágenes y Archivos. En `datos.js` los bloques se guardan en orden cronológico y el sitio los ordena al mostrarlos (función `recientes()`), así que al agregar un registro nuevo basta con sumarlo al final. Los gráficos van de izquierda (antiguo) a derecha (reciente).
+
+**Reparto por órgano:** Riñones (SDMA, creatinina, NUS, fósforo, calcio, diagnósticos IRIS) · Orina (UPC, proteínas en orina, creatinina en orina, urocultivos; el UPC va a lo ancho y debajo proteínas y creatinina en orina lado a lado, por la constante `ANCHA_ARRIBA` de `index.html`; en móvil, uno debajo del otro como en todas las fichas; en las demás fichas, si el número de gráficos es impar, el último va a lo ancho) · Hígado (ALT, FA, AST, colesterol, GGT, tratamiento) · Páncreas (PLI, glucosa, ecografías que describen el páncreas) · Tiroides (T4, TSH, eco cervical) · Electrolitos (sodio, potasio, cloro) · Corazón (presión sistólica, métricas ecocardiográficas, ecocardiografías y ECG) · Sangre (hematocrito, hemoglobina, leucocitos). Hitos: crisis renal (27 may 2024) en riñones, hígado, orina, páncreas, electrolitos y sangre; inicio de Hepatocan Forte (1 sep 2026, indicado tras el control del 5 ago 2026) en hígado.
+
+**Gestos en móvil:** dentro de una ficha, deslizar el dedo horizontalmente pasa al órgano siguiente (izquierda) o anterior (derecha), en el orden del resumen, con animación de 0,24 s (respeta `prefers-reduced-motion`). Se ignora el gesto si nace sobre un gráfico, el selector de período, los filtros o la tarjeta del punto, si el visor está abierto, o si no es claramente horizontal (|Δx| ≥ 60 px, |Δx| > 1,5·|Δy|, < 700 ms). El visor conserva su propio swipe entre páginas y el pellizco.
+
+**Edad dinámica** desde el 22 ago 2020 ("6 años 2 meses"). Avatar incrustado en base64. Favicon 🐾.
+
 ### Ecografías comparadas (desde dic 2026)
 
 Tabla que compara lado a lado las ecografías abdominales de **Belén Guzmán** (5 jun 2025, 28 ene 2026 y 1 dic 2026; archivos 24/25, 33/34 y 53/54). Pedida por Camilo el 4 dic 2026, diseñada con él y publicada el 7 dic 2026. Datos en `datos.js` → `contenido.imagenes.eco_comparada`; `index.html` solo la presenta (`ecoHtml(area)`).
@@ -58,14 +66,6 @@ Tabla que compara lado a lado las ecografías abdominales de **Belén Guzmán** 
 - **Ecografías de otros ecografistas no van** (otro operador y formato): 2 ene 2024 (Ana María Toro, archivo 4) y 18 may / 10 jul 2024 (José Francisco Echenique, archivos 9 y 14). Echenique sí informó la relación largo renal/aorta (jul 2024: derecho 6,53, izquierdo 6,73), medida útil para comparar tamaños que se podría pedir en las próximas ecografías.
 - **Móvil:** la tabla se desliza de lado con la primera columna y el nombre de cada grupo fijos; el gesto de cambiar de ficha se ignora si nace sobre la tabla (clase `eco-tw`).
 - **Al llegar una ecografía abdominal nueva de Belén Guzmán:** agregar su estudio al final de `estudios` (fecha, archivos, peso del ecógrafo) y una celda en cada fila y su conclusión, copiando el informe; verificar celda por celda contra el texto **y** la imagen del informe (y, si Camilo lo pide, lectura a ciegas), comprobar que cada número del informe quede en la tabla, y mostrarlo en el preview. Si alguna ecografía comparada fuera de otro ecografista, conversarlo antes con Camilo.
-
-**Orden de las listas:** todo lo que es un registro con fecha se muestra del más reciente al más antiguo: diagnósticos IRIS, urocultivos, ecocardiografías/ECG, imágenes relacionadas, ecografías del páncreas, exámenes de cada ficha, línea de tiempo, Imágenes y Archivos. En `datos.js` los bloques se guardan en orden cronológico y el sitio los ordena al mostrarlos (función `recientes()`), así que al agregar un registro nuevo basta con sumarlo al final. Los gráficos van de izquierda (antiguo) a derecha (reciente).
-
-**Reparto por órgano:** Riñones (SDMA, creatinina, NUS, fósforo, calcio, diagnósticos IRIS) · Orina (UPC, proteínas en orina, creatinina en orina, urocultivos; el UPC va a lo ancho y debajo proteínas y creatinina en orina lado a lado, por la constante `ANCHA_ARRIBA` de `index.html`; en móvil, uno debajo del otro como en todas las fichas; en las demás fichas, si el número de gráficos es impar, el último va a lo ancho) · Hígado (ALT, FA, AST, colesterol, GGT, tratamiento) · Páncreas (PLI, glucosa, ecografías que describen el páncreas) · Tiroides (T4, TSH, eco cervical) · Electrolitos (sodio, potasio, cloro) · Corazón (presión sistólica, métricas ecocardiográficas, ecocardiografías y ECG) · Sangre (hematocrito, hemoglobina, leucocitos). Hitos: crisis renal (27 may 2024) en riñones, hígado, orina, páncreas, electrolitos y sangre; inicio de Hepatocan Forte (1 sep 2026, indicado tras el control del 5 ago 2026) en hígado.
-
-**Gestos en móvil:** dentro de una ficha, deslizar el dedo horizontalmente pasa al órgano siguiente (izquierda) o anterior (derecha), en el orden del resumen, con animación de 0,24 s (respeta `prefers-reduced-motion`). Se ignora el gesto si nace sobre un gráfico, el selector de período, los filtros o la tarjeta del punto, si el visor está abierto, o si no es claramente horizontal (|Δx| ≥ 60 px, |Δx| > 1,5·|Δy|, < 700 ms). El visor conserva su propio swipe entre páginas y el pellizco.
-
-**Edad dinámica** desde el 22 ago 2020 ("6 años 2 meses"). Avatar incrustado en base64. Favicon 🐾.
 
 ## Registro temporal: Agua y clima (desde 26 nov 2026)
 
