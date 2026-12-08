@@ -158,12 +158,13 @@
           "momento": "2026-12-08T00:47:35.400Z"
         }
       ],
-      "quedo": null,
-      "hasta": null,
+      "quedo": 268,
+      "hasta": "2026-12-07",
       "parcial": false,
       "nota": "",
       "peso_teo": null,
-      "creado": "2026-12-08T00:47:23.239Z"
+      "creado": "2026-12-08T00:47:23.239Z",
+      "cerrado": "2026-12-08T02:35:56.548Z"
     }
   ]
 }
