@@ -165,6 +165,19 @@
       "peso_teo": null,
       "creado": "2026-12-08T00:47:23.239Z",
       "cerrado": "2026-12-08T02:35:56.548Z"
+    },
+    {
+      "id": "2026-12-08",
+      "fecha": "2026-12-08",
+      "servi": 364,
+      "agregados": [],
+      "quedo": 194,
+      "hasta": "2026-12-08",
+      "parcial": false,
+      "nota": "Registrado después (9 dic 2026, con los pesos de Camilo: serví 364, quedó 194).",
+      "peso_teo": null,
+      "creado": "2026-12-09T03:47:06.363Z",
+      "cerrado": "2026-12-09T03:47:06.363Z"
     }
   ]
 }
