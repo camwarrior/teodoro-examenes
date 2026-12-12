@@ -191,12 +191,23 @@
       "datos": 1421,
       "estacion": "330019",
       "fuente": "resumen diario"
+    },
+    "2026-12-11": {
+      "min": 15.6,
+      "max": 25.7,
+      "min_hora": "2026-12-11 05:59:00",
+      "max_hora": "2026-12-11 17:09:00",
+      "datos": 1439,
+      "estacion": "330019",
+      "fuente": "resumen diario"
     }
   },
   "ultimo_intento": {
-    "cuando": "2026-12-11T06:16-03:00",
+    "cuando": "2026-12-12T02:52-03:00",
     "ok": true,
-    "nuevos": [],
+    "nuevos": [
+      "2026-12-11: mín 15.6, máx 25.7 (resumen diario)"
+    ],
     "avisos": [],
     "faltan": []
   }
