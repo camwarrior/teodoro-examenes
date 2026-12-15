@@ -210,13 +210,14 @@
       "fecha": "2026-12-11",
       "servi": 391,
       "agregados": [],
-      "quedo": 269,
+      "quedo": 249,
       "hasta": "2026-12-11",
       "parcial": false,
       "nota": "",
       "peso_teo": null,
       "creado": "2026-12-15T03:18:12.854Z",
-      "cerrado": "2026-12-15T03:18:12.854Z"
+      "cerrado": "2026-12-15T03:18:12.854Z",
+      "editado": "2026-12-15T03:22:20.143Z"
     },
     {
       "id": "2026-12-12",
