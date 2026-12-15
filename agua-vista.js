@@ -332,68 +332,119 @@
 
   /* ---------- PDF ---------- */
   function loadJsPDF() { return new Promise(function (res, rej) { if (window.jspdf) { res(); return; } var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-  function chartPng(W, H) {
+  /* Peso más reciente registrado hasta esa fecha, con la fecha en que se anotó. */
+  function pesoRegistro(iso) {
+    var p = null;
+    cerrados().forEach(function (r) { if (r.peso_teo && r.fecha <= iso) p = { kg: r.peso_teo, fecha: r.fecha }; });
+    return p;
+  }
+  /* Gráfico del informe: una barra por día (ml) y, bajo cada fecha, la máxima del día.
+     Un solo eje (ml); la temperatura va como texto, no como segunda escala. */
+  function graficoInforme(R, W, H) {
     var box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-99999px;top:0;width:' + W + 'px';
-    var a = document.createElement('canvas'), b = document.createElement('canvas');
-    [a, b].forEach(function (c) { c.width = W; c.height = H; c.style.width = W + 'px'; c.style.height = H + 'px'; box.appendChild(c); });
-    document.body.appendChild(box);
-    var bg = { id: 'fondo', beforeDraw: function (ch) { var x = ch.ctx; x.save(); x.fillStyle = '#fff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } };
-    Chart.register(bg);
-    var cs = graficos(a, b, { pdf: true });
-    var out = cs.map(function (c) { return c.toBase64Image('image/png'); });
-    cs.forEach(function (c) { c.destroy(); }); Chart.unregister(bg); box.remove();
-    return out;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    box.appendChild(cv); document.body.appendChild(box);
+    var D = serieDias(R), muchos = D.length > 35;
+    var labels = D.map(function (x, i) {
+      var p = dt(x.fecha), f = (i === 0 || p.d === 1) ? p.d + ' ' + MES[p.m - 1] : String(p.d);
+      return muchos ? f : [f, x.t ? Math.round(x.t.max) + '°' : '–'];
+    });
+    var vals = D.map(function (x) { return x.r ? consumo(x.r) / Math.max(1, dias(x.r)) : null; });
+    var claro = D.map(function (x) { return x.r && (dias(x.r) !== 1 || x.r.parcial); });
+    var prom = promedio(R.filter(function (r) { return dias(r) === 1 && !r.parcial; }));
+    var fondo = { id: 'fondo', beforeDraw: function (ch) { var c = ch.ctx; c.save(); c.fillStyle = '#fff'; c.fillRect(0, 0, ch.width, ch.height); c.restore(); } };
+    var lineaProm = { id: 'prom', afterDatasetsDraw: function (ch) {
+      if (prom == null) return;
+      var a = ch.chartArea, yy = ch.scales.y.getPixelForValue(prom), c = ch.ctx;
+      c.save(); c.strokeStyle = '#596067'; c.lineWidth = 2; c.setLineDash([10, 8]);
+      c.beginPath(); c.moveTo(a.left, yy); c.lineTo(a.right, yy); c.stroke(); c.setLineDash([]);
+      var t = 'Promedio ' + num(prom, 0) + ' ml'; c.font = '600 22px Helvetica, Arial, sans-serif';
+      var w = c.measureText(t).width; c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(a.right - w - 12, yy - 30, w + 12, 26);
+      c.fillStyle = '#2C3136'; c.textAlign = 'right'; c.fillText(t, a.right - 6, yy - 10); c.restore();
+    } };
+    var tick = { color: '#2C3136', font: { size: 20 } };
+    var ch = new Chart(cv, {
+      type: 'bar',
+      data: { labels: labels, datasets: [{ data: vals, backgroundColor: claro.map(function (x) { return x ? 'rgba(30,79,143,.35)' : AZUL; }), borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: 'bottom', maxBarThickness: 44, categoryPercentage: .8, barPercentage: .9 }] },
+      options: {
+        responsive: false, animation: false, devicePixelRatio: 1, layout: { padding: { top: 34, right: 6 } },
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
+        scales: {
+          x: { grid: { display: false }, border: { color: '#D5D8D2' }, ticks: Object.assign({}, tick, { maxRotation: 0, autoSkip: muchos, autoSkipPadding: 10 }),
+               title: { display: true, text: muchos ? 'Día' : 'Día y temperatura máxima del día', color: '#596067', font: { size: 20 } } },
+          y: { beginAtZero: true, grid: { color: '#ECEEEA' }, border: { display: false }, ticks: Object.assign({}, tick, { color: '#596067', maxTicksLimit: 5, callback: function (v) { return num(v); } }),
+               title: { display: true, text: 'ml por día', color: '#596067', font: { size: 20 } } }
+        }
+      },
+      plugins: [fondo, lineaProm]
+    });
+    var png = ch.toBase64Image('image/png'); ch.destroy(); box.remove();
+    return { png: png, muchos: muchos };
   }
   function pdfTxt(s) { return String(s == null ? '' : s).replace(/[−–—]/g, '-').replace(/[“”]/g, '"').replace(/…/g, '...'); }
+  /* Informe para el veterinario: una página con lo esencial (agua por día, ml/kg y temperatura).
+     El detalle de serví / agregué / quedó queda solo en la pestaña del sitio. */
   function exportarPDF(btn) {
     btn.disabled = true;
     loadJsPDF().then(function () {
       var R = enRango(), J = window.jspdf.jsPDF, doc = new J({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      var M = 14, W = 210 - 2 * M, y = M;
-      function linea(t, size, bold, color) { doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor(color || '#16191B'); var ls = doc.splitTextToSize(pdfTxt(t), W); doc.text(ls, M, y); y += ls.length * size * 0.42 + 1.5; }
+      var M = 14, W = 210 - 2 * M, y = 18, GRIS = '#596067', TINTA = '#16191B', ABAJO = 284;
+      function texto(t, x, yy, size, bold, color, opt) { doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor(color || TINTA); doc.text(pdfTxt(t), x, yy, opt || {}); }
       var desde = R[0].fecha, hasta = R[R.length - 1].fecha;
-      linea('Teodoro - Registro de agua y temperatura', 16, true);
-      linea('Chihuahua, macho. Período: ' + fLarga(desde) + ' al ' + fLarga(hasta) + '. Generado el ' + fLarga(jornada()) + '.', 10, false, '#596067');
-      y += 1;
       var comp = R.filter(function (r) { return dias(r) === 1 && !r.parcial; });
-      var vals = comp.map(consumo), pz = pesoEn(hasta);
-      var res = comp.length ? 'Días completos: ' + comp.length + '. Promedio ' + num(promedio(comp), 0) + ' ml/día' + (pz ? ' (' + num(promedio(comp) / pz, 0) + ' ml/kg/día con peso ' + num(pz) + ' kg)' : '') + '. Mínimo ' + num(Math.min.apply(null, vals)) + ' ml, máximo ' + num(Math.max.apply(null, vals)) + ' ml.' : 'Aún no hay días completos en este período.';
-      linea(res, 11, true);
-      linea('Método: ' + ((S.agua && S.agua.metodo) || ''), 9, false, '#2C3136');
-      linea('Temperatura: mínima y máxima medidas cada día por la estación de la Dirección Meteorológica de Chile en Tobalaba (Santiago oriente, a unos 6 km de la casa). No es pronóstico ni la temperatura dentro de la casa.', 9, false, '#2C3136');
-      y += 2;
-      var imgs = chartPng(1600, 520), ih = W * 520 / 1600;
-      linea('Agua consumida (ml por día; tono claro = día parcial o varios días)', 10, true);
-      doc.addImage(imgs[0], 'PNG', M, y, W, ih); y += ih + 8;
-      linea('Temperatura del día (barra de la mínima a la máxima, °C)', 10, true);
-      doc.addImage(imgs[1], 'PNG', M, y, W, ih); y += ih + 6;
+      var vals = comp.map(consumo), prom = promedio(comp);
+      var conPeso = comp.filter(function (r) { return pesoEn(r.fecha); });
+      var mlkg = conPeso.length ? conPeso.reduce(function (s, r) { return s + consumo(r) / pesoEn(r.fecha); }, 0) / conPeso.length : null;
+      var pr = pesoRegistro(hasta);
 
-      var pesoCol = R.some(function (r) { return r.peso_teo; });
-      var cols = [['Día', 24], ['Serví', 15], ['Agregué', 17], ['Quedó', 15], ['Consumo', 19]].concat(pesoCol ? [['ml/kg', 13]] : []).concat([['Mín °C', 14], ['Máx °C', 14], ['Nota', 0]]);
-      var usado = cols.reduce(function (s, c) { return s + c[1]; }, 0); cols[cols.length - 1][1] = W - usado;
+      texto('Teodoro - Consumo diario de agua', M, y, 18, true);
+      y += 7;
+      texto('Del ' + fLarga(desde) + ' al ' + fLarga(hasta) + (pr ? '   |   Peso usado: ' + num(pr.kg) + ' kg (anotado el ' + fLarga(pr.fecha) + ')' : ''), M, y, 10, false, GRIS);
+      y += 6;
+
+      var tw = (W - 8) / 3, th = 22;
+      [['Promedio diario', prom != null ? num(prom, 0) + ' ml' : '-', comp.length + (comp.length === 1 ? ' día completo' : ' días completos')],
+       ['Por kilo de peso', mlkg != null ? num(mlkg, 0) + ' ml/kg/día' : '-', mlkg != null ? 'promedio por día' : 'sin peso registrado'],
+       ['Rango', vals.length ? num(Math.min.apply(null, vals), 0) + ' a ' + num(Math.max.apply(null, vals), 0) + ' ml' : '-', 'día más bajo y día más alto']
+      ].forEach(function (t, i) {
+        var x = M + i * (tw + 4);
+        doc.setDrawColor('#E1E3DE'); doc.setFillColor('#F6F7F4'); doc.roundedRect(x, y, tw, th, 2.5, 2.5, 'FD');
+        texto(t[0], x + 4, y + 6, 8.5, false, GRIS); texto(t[1], x + 4, y + 14, 15, true); texto(t[2], x + 4, y + 19, 8, false, GRIS);
+      });
+      y += th + 8;
+
+      texto('Agua por día', M, y, 11, true); y += 2;
+      var GW = 1600, GH = 600, g = graficoInforme(R, GW, GH), ih = W * GH / GW;
+      doc.addImage(g.png, 'PNG', M, y, W, ih); y += ih + 6;
+
+      var pesoCol = R.some(function (r) { return pesoEn(r.fecha); });
+      var cols = [['Día', 40], ['Agua (ml)', 32]].concat(pesoCol ? [['ml/kg', 26]] : []).concat([['Temperatura mín - máx', 0]]);
+      cols[cols.length - 1][1] = W - cols.reduce(function (s, c) { return s + c[1]; }, 0);
       function cabecera() {
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor('#596067');
-        var x = M; cols.forEach(function (c) { doc.text(pdfTxt(c[0]), x + 1, y); x += c[1]; });
-        y += 2; doc.setDrawColor('#E1E3DE'); doc.line(M, y, M + W, y); y += 4;
+        var x = M; cols.forEach(function (c) { texto(c[0], x + 1, y, 9, true, GRIS); x += c[1]; });
+        y += 2; doc.setDrawColor('#D5D8D2'); doc.line(M, y, M + W, y); y += 4.4;
       }
-      if (y > 250) { doc.addPage(); y = M; }
       cabecera();
-      R.slice().reverse().forEach(function (r) {
-        var t = temp(r.fecha), d = dias(r), cons = consumo(r), pz2 = pesoEn(r.fecha), et = etiquetaDias(r);
-        var celdas = [fCorta(r.fecha) + (et ? ' (' + et + ')' : ''), num(r.servi), r.agregados.length ? num(suma(r.agregados)) : '', num(r.quedo), num(cons) + (d > 1 ? ' (' + num(cons / d, 0) + '/día)' : '')]
-          .concat(pesoCol ? [pz2 && d === 1 && !r.parcial ? num(cons / pz2, 0) : ''] : [])
-          .concat([t ? num(t.min, 1) : '', t ? num(t.max, 1) : '', (r.nota || '') + (r.peso_teo ? ' Peso ' + num(r.peso_teo) + ' kg.' : '')]);
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor('#16191B');
-        var partes = celdas.map(function (txt, i) { return doc.splitTextToSize(pdfTxt(txt), cols[i][1] - 2); });
-        var alto = Math.max.apply(null, partes.map(function (p) { return p.length; })) * 3.6 + 1.6;
-        if (y + alto > 285) { doc.addPage(); y = M + 4; cabecera(); }
-        var x = M; partes.forEach(function (p, i) { doc.text(p, x + 1, y); x += cols[i][1]; });
-        y += alto - 2; doc.setDrawColor('#ECEEEA'); doc.line(M, y, M + W, y); y += 3.6;
+      var hayParcial = false, hayVarios = false;
+      R.forEach(function (r) {
+        var t = temp(r.fecha), d = dias(r), cons = consumo(r), pz = pesoEn(r.fecha), marca = '';
+        if (d > 1) { marca = ' **'; hayVarios = true; } else if (r.parcial) { marca = ' *'; hayParcial = true; }
+        var celdas = [fCorta(r.fecha) + marca, d > 1 ? num(cons / d, 0) + ' (prom. ' + d + ' días)' : num(cons)]
+          .concat(pesoCol ? [pz && d === 1 && !r.parcial ? num(cons / pz, 0) : ''] : [])
+          .concat([t ? num(t.min, 1) + '° - ' + num(t.max, 1) + '°' : 'sin dato']);
+        if (y > ABAJO - 4) { doc.addPage(); y = 18; cabecera(); }
+        var x = M; celdas.forEach(function (c, i) { texto(c, x + 1, y, 9.5, i === 1); x += cols[i][1]; });
+        y += 1.6; doc.setDrawColor('#ECEEEA'); doc.line(M, y, M + W, y); y += 4;
       });
       y += 2;
-      if (y > 280) { doc.addPage(); y = M; }
-      linea('Registro hecho en casa por el tutor, como apoyo para el veterinario tratante. Expediente: teo.camiloworks.com', 8, false, '#596067');
-      doc.save('Teodoro_agua_y_temperatura_' + desde + '_a_' + hasta + '.pdf');
+      var notas = [];
+      if (hayParcial) notas.push('* Día parcial: no se incluye en los promedios.');
+      if (hayVarios) notas.push('** Registro que abarca varios días: se muestra el promedio por día y no se incluye en los promedios.');
+      notas.push('Medido en casa con balanza: agua servida - agua restante (1 g = 1 ml). Temperatura: estación DMC Tobalaba (Santiago oriente).');
+      notas.push('Generado el ' + fLarga(hoyCal()) + '   |   teo.camiloworks.com');
+      if (y + notas.length * 4.2 > ABAJO + 6) { doc.addPage(); y = 18; }
+      notas.forEach(function (n) { texto(n, M, y, 8.5, false, GRIS); y += 4.2; });
+      doc.save('Teodoro_agua_' + desde + '_a_' + hasta + '.pdf');
     }).catch(function (e) { console.error(e); S.aviso = { tipo: 'error', txt: 'No se pudo generar el PDF. Revisa tu conexión e intenta de nuevo.' }; render(); })
       .then(function () { btn.disabled = false; });
   }
