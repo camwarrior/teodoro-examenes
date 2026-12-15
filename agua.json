@@ -206,6 +206,45 @@
       "cerrado": "2026-12-11T02:31:11.704Z"
     },
     {
+      "id": "2026-12-11",
+      "fecha": "2026-12-11",
+      "servi": 391,
+      "agregados": [],
+      "quedo": 269,
+      "hasta": "2026-12-11",
+      "parcial": false,
+      "nota": "",
+      "peso_teo": null,
+      "creado": "2026-12-15T03:18:12.854Z",
+      "cerrado": "2026-12-15T03:18:12.854Z"
+    },
+    {
+      "id": "2026-12-12",
+      "fecha": "2026-12-12",
+      "servi": 442,
+      "agregados": [],
+      "quedo": 238,
+      "hasta": "2026-12-12",
+      "parcial": false,
+      "nota": "",
+      "peso_teo": null,
+      "creado": "2026-12-15T03:18:12.854Z",
+      "cerrado": "2026-12-15T03:18:12.854Z"
+    },
+    {
+      "id": "2026-12-13",
+      "fecha": "2026-12-13",
+      "servi": 387,
+      "agregados": [],
+      "quedo": 244,
+      "hasta": "2026-12-13",
+      "parcial": false,
+      "nota": "",
+      "peso_teo": null,
+      "creado": "2026-12-15T03:18:12.854Z",
+      "cerrado": "2026-12-15T03:18:12.854Z"
+    },
+    {
       "id": "2026-12-14",
       "fecha": "2026-12-14",
       "servi": 372,
