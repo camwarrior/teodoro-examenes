@@ -218,17 +218,24 @@
       "datos": 1419,
       "estacion": "330019",
       "fuente": "resumen diario"
+    },
+    "2026-12-14": {
+      "min": 9.8,
+      "max": 28.7,
+      "min_hora": "2026-12-14 05:21:00",
+      "max_hora": "2026-12-14 18:05:00",
+      "datos": 1411,
+      "estacion": "330019",
+      "fuente": "resumen diario"
     }
   },
   "ultimo_intento": {
-    "cuando": "2026-12-15T00:01-03:00",
-    "ok": false,
-    "nuevos": [],
-    "avisos": [
-      "No pude descargar de la DMC: <urlopen error timed out>"
+    "cuando": "2026-12-15T00:18-03:00",
+    "ok": true,
+    "nuevos": [
+      "2026-12-14: mín 9.8, máx 28.7 (resumen diario)"
     ],
-    "faltan": [
-      "2026-12-14"
-    ]
+    "avisos": [],
+    "faltan": []
   }
 }
