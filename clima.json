@@ -239,10 +239,12 @@
     }
   },
   "ultimo_intento": {
-    "cuando": "2026-12-16T05:38-03:00",
-    "ok": true,
+    "cuando": "2026-12-16T18:01-03:00",
+    "ok": false,
     "nuevos": [],
-    "avisos": [],
+    "avisos": [
+      "No pude descargar de la DMC: <urlopen error timed out>"
+    ],
     "faltan": []
   }
 }
