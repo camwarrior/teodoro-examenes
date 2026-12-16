@@ -239,11 +239,9 @@
     }
   },
   "ultimo_intento": {
-    "cuando": "2026-12-16T02:55-03:00",
+    "cuando": "2026-12-16T05:38-03:00",
     "ok": true,
-    "nuevos": [
-      "2026-12-15: mín 13.3, máx 31.9 (resumen diario)"
-    ],
+    "nuevos": [],
     "avisos": [],
     "faltan": []
   }
