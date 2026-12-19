@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F3F4F1">
+<meta name="theme-color" content="#0B0C0E">
 <meta name="apple-mobile-web-app-title" content="Teodoro">
 <title>Teodoro · Expediente médico</title>
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -433,6 +433,53 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-si
 .eco .eco-nota{display:none;margin:0;padding:10px 18px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line2)}
 .eco.open .eco-nota{display:block}
 @media(max-width:979px){.eco .eco-bar{padding:12px 14px}.eco .eco-bar .btn{width:100%;justify-content:center}.eco{scroll-margin-top:84px}.eco-t{min-width:620px}.eco-t col.c0{width:122px}.eco .eco-nota{padding:10px 14px 12px}}
+/* ================= Tema oscuro (estilo Nexor) =================
+   Mismas variables que el tema claro, con valores para fondo oscuro. Los gráficos leen estas
+   variables (tema() en index.html y col() en agua-vista.js); el PDF del agua y el visor de
+   archivos no cambian. Colores de marcas validados contra la superficie #141518:
+   azul #6E9BE0, ámbar #C4922E y rojo #E05570 (contraste >= 3:1, distinguibles con daltonismo). */
+:root{
+  color-scheme:dark;
+  --ground:#0B0C0E;--surface:#141518;--soft:#1A1C20;--ink:#F2F3F5;--ink2:#C7CBD1;--muted:#959BA3;--line:#26292E;--line2:#1E2125;
+  --series:#6E9BE0;--series-claro:rgba(110,155,224,.38);--band:#17291F;--bandline:#24412F;--hito:#6E747B;--select:#1C2533;
+  --grid:#202328;--axis:#33373D;--tick:#959BA3;--tip:#F2F3F5;--tip-ink:#111315;--ring:#141518;--labline:#A3A9B0;--temp:#E08A5E;
+  --ok:#5CC489;--ok-bg:#12291C;--watch:#E2B155;--watch-dot:#C4922E;--watch-bg:#2C2414;--alert:#F2808A;--alert-bg:#35181D;
+  --radius:18px;--alert-marca:#E05570;
+}
+.sp .pt.alto,.sp .pt.bajo{fill:#E05570}
+.h1{font-weight:600;letter-spacing:-.02em}
+.h1 .t2{color:var(--muted)}
+.nav a{color:var(--ink2)}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a.on{background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.who img,.mtop img{background:#2a2e33}
+.btn{border-color:var(--line);border-radius:999px;padding:0 16px}
+.btn:hover{background:var(--soft)}
+.btn.prim{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.btn.prim:hover{background:#FFFFFF}
+.back,.legend,.seg button{color:var(--ink2)}
+.seg{background:var(--soft);border-radius:999px}
+.seg button{border-radius:999px}
+.seg button.on{background:var(--line);color:var(--ink);box-shadow:none}
+.concl{border-radius:14px}
+.pick{background:var(--ink);color:#111315}
+.pick small,.pick .note{color:#4A5058}
+.pick button{background:#111315;color:var(--ink)}
+.lg-ring{background:var(--surface)}
+.lg-lab{border-top-color:var(--labline)}
+.af-chip{border-color:var(--line);background:var(--surface)}
+.af-chip.on{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.af-item:hover,.src .sc:hover{border-color:#3A3E44}
+.af-q,.ag-f input{border-color:var(--line);background:var(--surface);color:var(--ink)}
+.eco-t .ev.neutral{background:#2A2D32;color:var(--ink2)}
+.tabbar{background:var(--surface);border-top-color:var(--line)}
+@media(max-width:979px){.mtop{background:rgba(11,12,14,.88)}}
+/* Al imprimir: colores claros (también en los gráficos, que se redibujan con la clase .imprimiendo). */
+:root.imprimiendo{color-scheme:light;--ground:#FFFFFF;--surface:#FFFFFF;--soft:#F8F9F7;--ink:#16191B;--ink2:#2C3136;--muted:#596067;--line:#E1E3DE;--line2:#ECEEEA;
+  --series:#1E4F8F;--band:#E2EDE5;--grid:#ECEEEA;--axis:#D5D8D2;--tick:#596067;--ring:#FFFFFF;--labline:#596067;--hito:#80868C;--alert-marca:#A8261E;
+  --ok:#1D7348;--ok-bg:#E3F1E8;--watch:#8F5600;--watch-dot:#B26B00;--watch-bg:#FAEFD9;--alert:#A8261E;--alert-bg:#FAE7E4}
+.imprimiendo .sp .pt.alto,.imprimiendo .sp .pt.bajo{fill:#A8261E}
+@media print{.h1 .t2{color:inherit}}
 </style>
 </head>
 <body>
@@ -664,6 +711,7 @@ function nombreCorto(it){
   if(it.cat==='rx') return inf?'Informe radiográfico':'Radiografía';
   return it.catLabel;
 }
+function dosTonos(t){var i=t.search(/\. (?=[A-ZÁÉÍÓÚÑ¿])/);return i<0?esc(t):esc(t.slice(0,i+1))+' <span class="t2">'+esc(t.slice(i+2))+'</span>';}
 function consultaHtml(){
   var K=C.consulta; if(!K||!K.temas||!K.temas.length) return '';
   var h='<section class="card cons" aria-labelledby="cons-t"><h2 id="cons-t">'+esc(K.titulo)+'</h2>'+(K.nota?'<p class="small">'+prose(esc(K.nota))+'</p>':'');
@@ -679,7 +727,7 @@ function consultaHtml(){
 function renderResumen(){
   var cnt={alert:0,watch:0,ok:0}; ORGS.forEach(function(o){cnt[o.estado]++;});
   var uc=ultimoControl();
-  var h='<div class="rs-head"><p class="eyebrow">Actualizado con el control del '+fLarga(uc.fecha)+'</p><h1 class="h1">'+esc(C.resumen.titular)+'</h1></div>';
+  var h='<div class="rs-head"><p class="eyebrow">Actualizado con el control del '+fLarga(uc.fecha)+'</p><h1 class="h1">'+dosTonos(C.resumen.titular)+'</h1></div>';
   h+='<div class="pills">';
   [['alert','para conversar'],['watch','a vigilar'],['ok',cnt.ok===1?'estable':'estables']].forEach(function(a){
     if(cnt[a[0]]) h+='<span class="pill '+a[0]+'">'+ICON[a[0]]+cnt[a[0]]+' '+a[1]+'</span>';
@@ -888,7 +936,7 @@ function xTicks(axis){
 }
 function drawCharts(root){
   charts.forEach(function(c){c.destroy();}); charts=[];
-  var hs=hitosDe(curOrg), T=tema(), COL={normal:T.series,limite:T.watch,alto:T.alert,bajo:T.alert};
+  var hs=hitosDe(curOrg), T=tema(), mk=getComputedStyle(document.documentElement).getPropertyValue('--alert-marca').trim()||T.alert, COL={normal:T.series,limite:T.watch,alto:mk,bajo:mk};
   root.querySelectorAll('canvas[data-k]').forEach(function(cv){
     var k=cv.getAttribute('data-k'), s=SERIES[k];
     var groups = k==='glucosa' ? [['con fluoruro',true],['sin fluoruro',false]] : [[null,true]];
@@ -1067,8 +1115,9 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-print]')){window.print();}
 });
 /* Al imprimir, los gráficos se redibujan al ancho del papel. */
-window.addEventListener('beforeprint',function(){charts.forEach(function(c){c.resize();});});
-window.addEventListener('afterprint',function(){charts.forEach(function(c){c.resize();});});
+function redibujar(){var v=document.getElementById('v-organo');if(v.classList.contains('on')&&charts.length)drawCharts(v);}
+window.addEventListener('beforeprint',function(){document.documentElement.classList.add('imprimiendo');redibujar();});
+window.addEventListener('afterprint',function(){document.documentElement.classList.remove('imprimiendo');redibujar();});
 
 /* ---------- Swipe entre órganos (solo móvil) ---------- */
 (function(){
