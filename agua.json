@@ -257,6 +257,58 @@
       "peso_teo": null,
       "creado": "2026-12-14T14:57:55.847Z",
       "cerrado": "2026-12-15T03:01:07.884Z"
+    },
+    {
+      "id": "2026-12-15",
+      "fecha": "2026-12-15",
+      "servi": 384,
+      "agregados": [],
+      "quedo": 239,
+      "hasta": "2026-12-15",
+      "parcial": false,
+      "nota": "",
+      "peso_teo": null,
+      "creado": "2026-12-19T04:11:42.130Z",
+      "cerrado": "2026-12-19T04:11:42.130Z"
+    },
+    {
+      "id": "2026-12-16",
+      "fecha": "2026-12-16",
+      "servi": 360,
+      "agregados": [],
+      "quedo": 212,
+      "hasta": "2026-12-16",
+      "parcial": false,
+      "nota": "",
+      "peso_teo": null,
+      "creado": "2026-12-19T04:11:42.130Z",
+      "cerrado": "2026-12-19T04:11:42.130Z"
+    },
+    {
+      "id": "2026-12-17",
+      "fecha": "2026-12-17",
+      "servi": 339,
+      "agregados": [],
+      "quedo": 217,
+      "hasta": "2026-12-17",
+      "parcial": false,
+      "nota": "",
+      "peso_teo": null,
+      "creado": "2026-12-19T04:11:42.130Z",
+      "cerrado": "2026-12-19T04:11:42.130Z"
+    },
+    {
+      "id": "2026-12-18",
+      "fecha": "2026-12-18",
+      "servi": 384,
+      "agregados": [],
+      "quedo": 203,
+      "hasta": "2026-12-18",
+      "parcial": false,
+      "nota": "",
+      "peso_teo": null,
+      "creado": "2026-12-19T04:11:42.130Z",
+      "cerrado": "2026-12-19T04:11:42.130Z"
     }
   ]
 }
