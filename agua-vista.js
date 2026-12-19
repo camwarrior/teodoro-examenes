@@ -10,6 +10,7 @@
   var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   var DIA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
   var AZUL = '#1E4F8F', TERRA = '#B5562E';
+  function col(n, def) { var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || def; }
   var S = { agua: null, clima: null, rama: null, apiError: null, cargado: false, rango: '30', editId: null, aviso: null, abiertoForm: false };
   var charts = [];
 
@@ -65,6 +66,17 @@
     if (S.rango === 'todo' || !c.length) return c;
     var fin = c[c.length - 1].fecha, ini = sumarDias(fin, -(+S.rango) + 1);
     return c.filter(function (r) { return r.fecha >= ini; });
+  }
+  function diasSinRegistro(regs, inicio, hoy) {
+    if (!inicio) return [];
+    var cub = {}, ab = null;
+    regs.forEach(function (r) {
+      if (r.quedo == null) { ab = r.fecha; return; }
+      for (var d = r.fecha; d <= (r.hasta || r.fecha); d = sumarDias(d, 1)) cub[d] = 1;
+    });
+    var out = [];
+    for (var x = inicio; x < hoy; x = sumarDias(x, 1)) { if (ab && x >= ab) break; if (!cub[x]) out.push(x); }
+    return out;
   }
   function etiquetaDias(r) {
     var d = dias(r);
@@ -178,6 +190,8 @@
     var h = '';
     /* Resumen */
     var p7 = promedio(ultimosCompletos(7)), p30 = promedio(ultimosCompletos(30)), ul = c[c.length - 1], pz = ul ? pesoEn(ul.fecha) : null;
+    var sr = diasSinRegistro(registros(), S.agua && S.agua.inicio, jornada());
+    if (sr.length) h += '<p class="ag-warn ag-sr" role="status">' + (sr.length === 1 ? 'Falta registrar 1 día: ' : 'Faltan ' + sr.length + ' días por registrar: ') + esc(sr.map(fCorta).join(', ')) + '. Si anotaste los pesos, se pueden agregar después.</p>';
     h += '<div class="ag-tiles">'
       + tile('Promedio 7 días', p7, p7 != null && pz ? num(p7 / pz, 0) + ' ml/kg' : ultimosCompletos(7).length + ' días completos')
       + tile('Promedio 30 días', p30, p30 != null && pz ? num(p30 / pz, 0) + ' ml/kg' : ultimosCompletos(30).length + ' días completos')
@@ -286,22 +300,24 @@
     var D = serieDias(enRango()), labels = D.map(function (x) { var p = dt(x.fecha); return p.d + ' ' + MES[p.m - 1]; });
     var vals = D.map(function (x) { if (!x.r) return null; var d = dias(x.r); return consumo(x.r) / Math.max(1, d); });
     var claro = D.map(function (x) { return x.r && (dias(x.r) !== 1 || x.r.parcial); });
-    var tick = { color: '#596067', font: { size: opts.pdf ? 22 : 11 }, maxRotation: 0, autoSkipPadding: 8 };
-    var tip = { backgroundColor: '#16191B', padding: 10, displayColors: false };
+    var K = { tick: col('--tick', '#596067'), grid: col('--grid', '#ECEEEA'), axis: col('--axis', '#D5D8D2'), tip: col('--tip', '#16191B'), tipInk: col('--tip-ink', '#FFFFFF'),
+      bar: col('--series', AZUL), barClaro: col('--series-claro', 'rgba(30,79,143,.35)'), temp: col('--temp', TERRA) };
+    var tick = { color: K.tick, font: { size: opts.pdf ? 22 : 11 }, maxRotation: 0, autoSkipPadding: 8 };
+    var tip = { backgroundColor: K.tip, titleColor: K.tipInk, bodyColor: K.tipInk, padding: 10, displayColors: false };
     var base = { responsive: !opts.pdf, maintainAspectRatio: false, animation: false, devicePixelRatio: opts.pdf ? 1 : undefined, layout: { padding: { top: 6, right: 8 } },
       plugins: { legend: { display: false }, tooltip: tip }, interaction: { mode: 'index', intersect: false } };
-    var a = new Chart(c1, { type: 'bar', data: { labels: labels, datasets: [{ data: vals, backgroundColor: claro.map(function (x) { return x ? 'rgba(30,79,143,.35)' : AZUL; }), borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: 'bottom', maxBarThickness: opts.pdf ? 40 : 24, categoryPercentage: .8, barPercentage: .9 }] },
+    var a = new Chart(c1, { type: 'bar', data: { labels: labels, datasets: [{ data: vals, backgroundColor: claro.map(function (x) { return x ? K.barClaro : K.bar; }), borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: 'bottom', maxBarThickness: opts.pdf ? 40 : 24, categoryPercentage: .8, barPercentage: .9 }] },
       options: Object.assign({}, base, {
-        scales: { x: { grid: { display: false }, border: { color: '#D5D8D2' }, ticks: tick },
-          y: { beginAtZero: true, grid: { color: '#ECEEEA' }, border: { display: false }, ticks: Object.assign({}, tick, { maxTicksLimit: 5, callback: function (v) { return num(v); } }), title: { display: true, text: 'ml', color: '#596067', font: tick.font } } },
+        scales: { x: { grid: { display: false }, border: { color: K.axis }, ticks: tick },
+          y: { beginAtZero: true, grid: { color: K.grid }, border: { display: false }, ticks: Object.assign({}, tick, { maxTicksLimit: 5, callback: function (v) { return num(v); } }), title: { display: true, text: 'ml', color: '#596067', font: tick.font } } },
         plugins: Object.assign({}, base.plugins, { tooltip: Object.assign({}, tip, { callbacks: {
           title: function (it) { return fLarga(D[it[0].dataIndex].fecha); },
           label: function (it) { var x = D[it.dataIndex]; if (!x.r) return 'Sin registro'; var d = dias(x.r); return num(consumo(x.r)) + ' ml' + (x.r.parcial && d === 1 ? ' (día parcial)' : d > 1 ? ' en ' + d + ' días, ' + num(consumo(x.r) / d, 0) + ' por día' : ''); } } }) })
       }) });
-    var b = new Chart(c2, { type: 'bar', data: { labels: labels, datasets: [{ data: D.map(function (x) { return x.t ? [x.t.min, x.t.max] : null; }), backgroundColor: TERRA, borderRadius: 4, borderSkipped: false, maxBarThickness: opts.pdf ? 40 : 24, categoryPercentage: .8, barPercentage: .9 }] },
+    var b = new Chart(c2, { type: 'bar', data: { labels: labels, datasets: [{ data: D.map(function (x) { return x.t ? [x.t.min, x.t.max] : null; }), backgroundColor: K.temp, borderRadius: 4, borderSkipped: false, maxBarThickness: opts.pdf ? 40 : 24, categoryPercentage: .8, barPercentage: .9 }] },
       options: Object.assign({}, base, {
-        scales: { x: { grid: { display: false }, border: { color: '#D5D8D2' }, ticks: tick },
-          y: { grid: { color: '#ECEEEA' }, border: { display: false }, ticks: Object.assign({}, tick, { maxTicksLimit: 5, callback: function (v) { return num(v) + '°'; } }) } },
+        scales: { x: { grid: { display: false }, border: { color: K.axis }, ticks: tick },
+          y: { grid: { color: K.grid }, border: { display: false }, ticks: Object.assign({}, tick, { maxTicksLimit: 5, callback: function (v) { return num(v) + '°'; } }) } },
         plugins: Object.assign({}, base.plugins, { tooltip: Object.assign({}, tip, { callbacks: {
           title: function (it) { return fLarga(D[it[0].dataIndex].fecha); },
           label: function (it) { var t = D[it.dataIndex].t; return t ? 'Mínima ' + num(t.min, 1) + '°, máxima ' + num(t.max, 1) + '°' : 'Sin dato'; } } }) })
@@ -330,8 +346,10 @@
     var q = document.getElementById('ag-quedo'); if (q) { q.addEventListener('input', calcVivo); calcVivo(); }
   }
 
+  function conChart() { return window.teoCargarChart ? window.teoCargarChart() : Promise.resolve(); }
+
   /* ---------- PDF ---------- */
-  function loadJsPDF() { return new Promise(function (res, rej) { if (window.jspdf) { res(); return; } var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  function loadJsPDF() { return new Promise(function (res, rej) { if (window.jspdf) { res(); return; } var s = document.createElement('script'); s.src = 'vendor/jspdf-2.5.1.umd.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   /* Peso más reciente registrado hasta esa fecha, con la fecha en que se anotó. */
   function pesoRegistro(iso) {
     var p = null;
@@ -386,7 +404,7 @@
      El detalle de serví / agregué / quedó queda solo en la pestaña del sitio. */
   function exportarPDF(btn) {
     btn.disabled = true;
-    loadJsPDF().then(function () {
+    Promise.all([loadJsPDF(), conChart()]).then(function () {
       var R = enRango(), J = window.jspdf.jsPDF, doc = new J({ orientation: 'portrait', unit: 'mm', format: 'a4' });
       var M = 14, W = 210 - 2 * M, y = 18, GRIS = '#596067', TINTA = '#16191B', ABAJO = 284;
       function texto(t, x, yy, size, bold, color, opt) { doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor(color || TINTA); doc.text(pdfTxt(t), x, yy, opt || {}); }
@@ -490,7 +508,8 @@
   });
 
   window.AguaVista = {
-    mostrar: function () { render(); carga.then(render); },
+    mostrar: function () { render(); Promise.all([carga, conChart().catch(function () {})]).then(render); },
+    _diasSinRegistro: diasSinRegistro,
     destruir: function () { charts.forEach(function (c) { c.destroy(); }); charts = []; }
   };
   /* Carga temprana: sirve también para saber si la pestaña está activa. */

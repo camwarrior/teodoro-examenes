@@ -1,0 +1,25 @@
+# Red de seguridad: en cada push corre los mismos chequeos que se hacen a mano antes de un commit.
+# No reemplaza la verificación por canales ni la aprobación de Camilo; solo avisa (correo de GitHub
+# y una ✗ roja en el commit) si algo mecánico quedó mal. No corre para los registros de agua y clima.
+name: Validar sitio
+
+on:
+  push:
+    paths-ignore: ['agua.json', 'clima.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Datos (validar_datos.py)
+        run: python3 validar_datos.py
+      - name: Sintaxis del JavaScript
+        run: python3 scripts/revisar_scripts.py
+      - name: Pruebas del registro de agua
+        run: node tests/agua.test.js

@@ -208,6 +208,28 @@ def main():
                         if ("evolucion" in it) != ("tono" in it): err.append(f"{r}: 'evolucion' y 'tono' van juntos")
                         if it.get("tono") not in (None, "ok", "watch", "alert", "neutral"): err.append(f"{r}: tono '{it.get('tono')}' no válido")
 
+    # ---- "Para la próxima consulta" (contenido.consulta, opcional) ----
+    K = C.get("consulta")
+    if K is not None:
+        if not str(K.get("titulo", "")).strip(): err.append("consulta: falta 'titulo'")
+        for j, t in enumerate(K.get("temas", [])):
+            r = f"consulta.temas[{j}]"
+            if t.get("area") not in org_ids: err.append(f"{r}: área '{t.get('area')}' no es una ficha")
+            if not str(t.get("con", "")).strip(): err.append(f"{r}: falta 'con' (con quién se conversa)")
+            if not str(t.get("texto", "")).strip(): err.append(f"{r}: falta 'texto'")
+            if not t.get("archivos"): err.append(f"{r}: falta la lista 'archivos'"); continue
+            chk_arch(t["archivos"], r)
+            # Cada número del texto (salvo años y rangos) debe ser un valor de alguna serie en esos archivos.
+            vals = {p["valor"] for se in D["series"].values() for p in se["puntos"] if p["archivo"] in t["archivos"]}
+            tx = str(t.get("texto", ""))
+            tx = re.sub(r"\d+(?:\.\d+)?\s*[–-]\s*\d+(?:\.\d+)?", " ", tx)                       # rangos (1–14)
+            tx = re.sub(r"\b\d{1,2} (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b", " ", tx)  # días de fechas
+            for m in re.finditer(r"\d+(?:\.\d+)?", tx):
+                g = m.group(0)
+                if "." not in g and len(g) == 4 and 1900 <= int(g) <= 2100: continue                # años
+                if float(g) not in vals:
+                    err.append(f"{r}: el número {g} no es un valor de las series en los archivos {t['archivos']}")
+
     # ---- versión (caché) ----
     ultima = max(fechas_ok) if fechas_ok else None
     if D.get("version") != ultima:
